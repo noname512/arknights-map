@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
@@ -11,6 +12,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.MonsterMoves;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -28,6 +30,7 @@ public class TheLeader : AbstractWildsMonster
     private int Damage1_3 => 10;
     private int DamageIgn = 1;
     private int TimesIgn = 3;
+    private int ExtraIgn = 0;
 
     private int Damage2_1 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 12, 10);
     private int Damage2_2 => AscensionHelper.IsDread() ? 3 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 2, 2);
@@ -152,12 +155,12 @@ public class TheLeader : AbstractWildsMonster
                     .WithAttackerAnim("Ignite1", 0.5f)
                     .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}/attack")
                     .Execute(null);
-                DamageIgn++;
+                ExtraIgn++;
                 TimesIgn++;
                 await ModelDb.RunModel<ReedBed>().SetBurningDurningCombat(true, CombatState);
                 await Stage1Move();
             },
-            new MultiAttackIntent(Damage1_3, TimesIgn),
+            new MultiAttackIntent(DamageIgn, () => TimesIgn),
             new BuffIntent(),
             new IgniteIntent()
         );
@@ -312,6 +315,22 @@ public class TheLeader : AbstractWildsMonster
         {
             _isstage2 = true;
         }
+    }
+
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
+        CardModel? cardSource, CardPlay? cardPlay)
+    {
+        if (Creature != dealer)
+        {
+            return 0;
+        }
+
+        if (NextMove.StateId == "IGNITE_DREAD")
+        {
+            return ExtraIgn;
+        }
+
+        return 0;
     }
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)

@@ -13,6 +13,6 @@ public class TheLeaderDominion : DominionModel
 
     protected override Task AfterEnemiesEnteredCombat(IEnumerable<Creature> creatures)
     {
-        return PowerCmd.Apply<ScorchingLightPower>(new ThrowingPlayerChoiceContext(), creatures, 3m, null, null);
+        return PowerCmd.Apply<ScorchingLightPower>(new ThrowingPlayerChoiceContext(), creatures, 2m, null, null);
     }
 }
