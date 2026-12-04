@@ -84,7 +84,7 @@
     "ARKNIGHTS_MAP_POWER_ROBBER_POWER.smartDescription": "每当[gold]{OwnerName}[/gold]对你造成未被格挡的伤害时，你下回合失去{energyPrefix:energyIcons(1)}。",
     "ARKNIGHTS_MAP_POWER_ROBBER_POWER.description": "每当这个敌人对你造成未被格挡的伤害时，你下回合失去若干能量。",
     "ARKNIGHTS_MAP_POWER_SKULKER_POWER.title": "潜伏",
-    "ARKNIGHTS_MAP_POWER_SKULKER_POWER.smartDescription": "[gold]{OwnerName}[/gold]玩家每回合失去{energyPrefix:energyIcons(1)}。\n其它敌人在场上时，你不能选择[gold]{OwnerName}[/gold]为指向目标。",
+    "ARKNIGHTS_MAP_POWER_SKULKER_POWER.smartDescription": "[gold]{OwnerName}[/gold]在场上时，玩家每回合失去{energyPrefix:energyIcons(1)}。\n其它敌人在场上时，你不能选择[gold]{OwnerName}[/gold]为指向目标。",
     "ARKNIGHTS_MAP_POWER_SKULKER_POWER.description": "玩家每回合失去若干能量。\n其它敌人在场上时，你不能选择这个敌人作为指向目标。",
     "ARKNIGHTS_MAP_POWER_PLUNDER_POWER.title": "劫掠",
     "ARKNIGHTS_MAP_POWER_PLUNDER_POWER.smartDescription": "[gold]{OwnerName}[/gold]每进行[blue]3[/blue]次行动，使玩家下回合失去{energyPrefix:energyIcons(2)}。",
