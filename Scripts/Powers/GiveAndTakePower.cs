@@ -40,7 +40,12 @@ public class GiveAndTakePower : ModPowerTemplate
         {
             return 0;
         }
-        int extraDmg = (int)(DynamicVars["Exceed"].BaseValue / 10);
+
+        int extraDmg = 0;
+        if (AscensionHelper.IsDread())
+        {
+            extraDmg = (int)(DynamicVars["Exceed"].BaseValue / 10);
+        }
         if (Owner.Monster!.NextMove.StateId == "RETURN_FIRE1")
         {
             return extraDmg + DynamicVars["Exceed"].BaseValue / (AscensionHelper.IsDread() ? 4 : 2);
