@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Dread;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 public class SSSDominion : DominionModel
 {
@@ -21,7 +22,7 @@ public class SSSDominion : DominionModel
         if (side == CombatSide.Player && participants.First(c => c.IsPlayer).Player!.PlayerCombatState!.TurnNumber <= 1)
         {
             Creature m = await CreatureCmd.Add<SupersweetieDeliveryDrone>(combatState); // TODO: 定位置
-            
+            await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), m, 1, m, null);
         }
     }
 }
