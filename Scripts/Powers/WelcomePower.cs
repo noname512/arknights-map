@@ -17,46 +17,39 @@ public class WelcomePower : ModPowerTemplate
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new IntVar("Time", 0) };
+    
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Milk>()];
 
     public override PowerAssetProfile AssetProfile =>
         new(IconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png", BigIconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png");
 
-    public override int DisplayAmount => DynamicVars["Time"].IntValue;
+    private int _milkCounter;
 
-    private int MilkCounter = 0;
+private int MilkRequired => 4 * (Owner?.CombatState?.Players.Count ?? 1);
 
-    public int Time
+public override int DisplayAmount => MilkRequired - _milkCounter;
+
+public override async Task AfterCardPlayedLate(
+    PlayerChoiceContext choiceContext, CardPlay cardPlay)
+{
+    if (cardPlay.Card is not Milk)
     {
-        get => MilkCounter;
-        set
-        {
-            DynamicVars["Time"].BaseValue = value;
-            InvokeDisplayAmountChanged();
-        }
+        return;
     }
 
-    public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    _milkCounter++;
+    bool shouldGainStrength = _milkCounter >= MilkRequired;
+    if (shouldGainStrength)
     {
-        if (DynamicVars["Time"].BaseValue > 0 && cardPlay.Card is Milk)
-        {
-            MilkCounter++;
-            if (MilkCounter >= 4 * CombatState.Players.Count)
-            {
-                DynamicVars["Time"].BaseValue--;
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Owner, 1m, null, null);
-                InvokeDisplayAmountChanged();
-                MilkCounter = 0; 
-            }
-        }
+        _milkCounter = 0;
     }
 
-    public async Task UpdateTime(int time)
-    {
+    InvokeDisplayAmountChanged();
 
-        DynamicVars["Time"].BaseValue = time;
-        InvokeDisplayAmountChanged();
+    if (shouldGainStrength)
+    {
+        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, 1m, null, null);
     }
+}
 }
