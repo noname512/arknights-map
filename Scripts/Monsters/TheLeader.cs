@@ -23,7 +23,7 @@ public class TheLeader : AbstractWildsMonster
 {
     public override int MinInitialHp => AscensionHelper.IsDread() ? 540 : AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 350, 325);
     public override int MaxInitialHp => MinInitialHp;
-    private int ScorchingLightNum => AscensionHelper.IsDread() ? 3 : AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 2, 1);
+    private int ScorchingLightNum => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 2, 1);
     private int Damage1_1 => AscensionHelper.IsDread() ? 20 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 18, 16);
     private int Damage1_2 => AscensionHelper.IsDread() ? 2 : 1;
     private int Times1 => AscensionHelper.IsDread() ? 6 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 4, 3);
