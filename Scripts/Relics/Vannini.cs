@@ -94,8 +94,10 @@ public sealed class Vannini : ModRelicTemplate
 
     private bool ShouldPreventCardPlay(CardModel card)
     {
-        return SameTypeCount == 3 && card.Type == cardType;
+        return SameTypeCount >= 3 && card.Type == cardType;
     }
+
+    
 
     public override bool ShouldPlay(CardModel card, AutoPlayType _)
     {

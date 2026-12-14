@@ -82,7 +82,7 @@ public class RosPower : ModPowerTemplate
         return !IsReviving;
     }
 
-    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming previewTime)
     {
         if (target != Owner)
         {

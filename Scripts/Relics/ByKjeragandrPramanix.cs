@@ -27,7 +27,7 @@ public class ByKjeragandrPramanix : ModRelicTemplate
             BigIconPath: $"res://ArknightsMap/images/relics/{GetType().Name}.png"
         );
 
-    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming previewTime)
     {
         if ((target != Owner.Creature) || (Status == RelicStatus.Disabled) || (amount < Owner.Creature.CurrentHp))
         {

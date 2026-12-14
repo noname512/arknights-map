@@ -171,7 +171,7 @@ public class ChaseFlamePower : ModPowerTemplate
         }
     }
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming previewTime)
     {
         if (CurState == 0)
             return amount;
