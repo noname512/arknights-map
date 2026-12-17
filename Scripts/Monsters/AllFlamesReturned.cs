@@ -136,7 +136,7 @@ public class AllFlamesReturned : AbstractWildsMonster
                     list.Add(command.Targeting(target).WithHitCount(CalcRepeatTimes(target)).WithNoAttackerAnim().Execute(null));
                     if (target.Player != null)
                     {
-                        IEnumerable<CardModel> cards = target.Player.PlayerCombatState!.Hand.Cards.Where(c => c is PurpleFlame);
+                        IEnumerable<CardModel> cards = new  List<CardModel>(target.Player.PlayerCombatState!.Hand.Cards.Where(c => c is PurpleFlame));
                         foreach (CardModel card in cards.Take(Math.Min(3, cards.Count())))
                         {
                             await CardCmd.Exhaust(new ThrowingPlayerChoiceContext(), card);
@@ -145,7 +145,8 @@ public class AllFlamesReturned : AbstractWildsMonster
                 }
 
                 await Task.WhenAll(list);
-            }
+            },
+            new MultiAttackIntent(P2AttackDamage, CalcRepeatTimes)
         );
 
         p1Attack.FollowUpState = p1Attack;
