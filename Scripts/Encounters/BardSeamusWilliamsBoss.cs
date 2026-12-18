@@ -1,5 +1,7 @@
 using ArknightsMap.Scripts.Acts;
 using ArknightsMap.Scripts.Monsters;
+using MegaCrit.Sts2.Core.Entities.Ascension;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -24,7 +26,7 @@ public class BardSeamusWilliamsBoss : AbstractSnowyMountainEncounter
 
     public override string CustomBgm => "event:/ArknightsMap/music/harold_craigavon_bat";
 
-    public override int playerStartPosition => 5;
+    public override int playerStartPosition => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 4, 3);
 
     public override IReadOnlyList<string> Slots => ["6", "L", "R"];
 

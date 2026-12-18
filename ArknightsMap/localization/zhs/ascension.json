@@ -4,5 +4,7 @@
     "DREAD.ALL_FLAMES_RETURNED.description": "每当一张[gold]灭火[/gold]被消耗时，将一张[gold]紫焰[/gold]放入你的[gold]手牌[/gold]。",
     "DREAD.OP_FOR_GUN.description": "所有敌人获得[blue]1[/blue]层[gold]人工制品[/gold]和[gold]元素护盾[/gold]。",
     "DREAD.S_SS.description": "在每场战斗开始时，额外出现一个[gold]甜蜜派送机[/gold]。",
-    "DREAD.THE_SAINT.description": "进入这一幕时，将[gold]困惑[/gold]加入牌组。"
+    "DREAD.THE_SAINT.description": "进入这一幕时，将[gold]困惑[/gold]加入牌组。",
+    "DREAD.HAROLD_CRAIGAVON.description": "在你的回合结束时，随机将一张手牌变化为[gold]寒冷[/gold]并打出。",
+    "DREAD.DEGENBRECHER.description": "你在战斗开始时拥有[red]2[/red]层[gold]脆弱[/gold]和[red]-2[/red]点[gold]敏捷[/gold]。"
 }

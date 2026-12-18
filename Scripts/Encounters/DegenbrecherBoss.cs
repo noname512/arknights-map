@@ -1,6 +1,8 @@
 using ArknightsMap.Scripts.Acts;
 using ArknightsMap.Scripts.Monsters;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Dread;
+using MegaCrit.Sts2.Core.Models.Dread.Dominions;
 using MegaCrit.Sts2.Core.Rooms;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -37,4 +39,9 @@ public class DegenbrecherBoss : AbstractSnowyMountainEncounter
             (ModelDb.Monster<Tschaggatta>().ToMutable(), "6"),
             (ModelDb.Monster<Tschaggatta>().ToMutable(), "7"),
         ];
+
+    public override DominionModel GetDominion()
+    {
+        return ModelDb.Dominion<DegenbrecherDominion>();
+    }
 }

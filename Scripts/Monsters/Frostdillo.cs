@@ -24,7 +24,10 @@ public class Frostdillo : AbstractSnowyMountainMonster
 
     private bool Stunned;
 
-    public override async Task AfterAddedToRoom() { }
+    public override async Task AfterAddedToRoom()
+    {
+        await PowerCmd.Apply<FilpOverPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+    }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
@@ -102,6 +105,7 @@ public class Frostdillo : AbstractSnowyMountainMonster
         {
             Stunned = true;
             await CreatureCmd.TriggerAnim(Creature, "Stun_Begin", 0);
+            await CreatureCmd.Stun(Creature);
         }
         await PowerCmd.Apply<WeaknessPower>(new ThrowingPlayerChoiceContext(), Creature, 325, Creature, null);
     }

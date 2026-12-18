@@ -1,10 +1,8 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -25,7 +23,7 @@ public class PoolPower : ModPowerTemplate
     {
         if (Owner.CurrentHp == Owner.MaxHp && side == CombatSide.Enemy)
         {
-            await CreatureCmd.Damage(choiceContext, Owner, 2, ValueProp.Unpowered, null);
+            await CreatureCmd.Damage(choiceContext, Owner, 2, ValueProp.Unpowered | ValueProp.SkipHurtAnim, Owner);
             foreach (Creature c in CombatState.GetOpponentsOf(Owner))
             {
                 if (c.Player != null)

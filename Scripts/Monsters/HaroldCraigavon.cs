@@ -14,6 +14,7 @@ using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -24,15 +25,15 @@ namespace ArknightsMap.Scripts.Monsters;
 [RegisterMonster]
 public class HaroldCraigavon : AbstractSnowyMountainMonster
 {
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 505, 460);
+    public override int MinInitialHp => AscensionHelper.IsDread() ? 620 : AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 505, 460);
     public override int MaxInitialHp => MinInitialHp;
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
-    private int dmg1 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 65, 53);
-    private int dmg2 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 130, 106);
-    private int dmg3 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 55, 44);
-    private int dmg4 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 80, 67);
-    private int cardNum => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 5, 4);
+    private int dmg1 => AscensionHelper.IsDread() ? 30 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 65, 53);
+    private int dmg2 => AscensionHelper.IsDread() ? 120 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 130, 106);
+    private int dmg3 => AscensionHelper.IsDread() ? 25 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 55, 44);
+    private int dmg4 => AscensionHelper.IsDread() ? 50 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 80, 67);
+    private int cardNum => AscensionHelper.IsDread() ? 2 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 5, 4);
 
     public override async Task AfterAddedToRoom()
     {
@@ -58,9 +59,15 @@ public class HaroldCraigavon : AbstractSnowyMountainMonster
                 await DamageCmd.Attack(dmg1).FromMonster(this).WithNoAttackerAnim().Execute(null);
                 await CreatureCmd.TriggerAnim(Creature, "Move", 0.5f);
                 await CreaturePositions.Walk(Creature, -1);
+                if (AscensionHelper.IsDread())
+                {
+                    await CardPileCmd.AddToCombatAndPreview<EmergencyHeater>(targets, PileType.Hand, 1, null);
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 10, Creature, null);
+                }
             },
-            new SingleAttackIntent(dmg1),
-            new MoveIntent()
+            AscensionHelper.IsDread()
+                ? [new SingleAttackIntent(dmg1), new MoveIntent(), new StatusIntent(1), new BuffIntent()]
+                : [new SingleAttackIntent(dmg1), new MoveIntent()]
         );
         MoveState attack2 = new MoveState(
             "ATTACK2",
@@ -68,8 +75,13 @@ public class HaroldCraigavon : AbstractSnowyMountainMonster
             {
                 await CreatureCmd.TriggerAnim(Creature, "Attack_2", 0.5f);
                 await DamageCmd.Attack(dmg2).FromMonster(this).WithNoAttackerAnim().Execute(null);
+                if (AscensionHelper.IsDread())
+                {
+                    await CardPileCmd.AddToCombatAndPreview<EmergencyHeater>(targets, PileType.Hand, 1, null);
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 10, Creature, null);
+                }
             },
-            new SingleAttackIntent(dmg2)
+            AscensionHelper.IsDread() ? [new SingleAttackIntent(dmg2), new StatusIntent(1), new BuffIntent()] : [new SingleAttackIntent(dmg2)]
         );
         MoveState attackDebuff = new MoveState(
             "ATTACK_DEBUFF",
@@ -86,16 +98,24 @@ public class HaroldCraigavon : AbstractSnowyMountainMonster
                         List<CardModel> cards = hand.Where(c => c is EmergencyHeater).ToList();
                         if (cards.Any())
                         {
-                            CardModel card = cards.TakeRandom(1, p.RunState.Rng.CombatCardSelection).First();
-                            List<CardModel> target = [card];
-                            int index = hand.IndexOf(card);
-                            if (index > 0 && hand[index - 1] is EmergencyHeater)
+                            List<CardModel> target;
+                            if (AscensionHelper.IsDread())
                             {
-                                target.Add(hand[index - 1]);
+                                target = cards;
                             }
-                            if (index < hand.Count - 1 && hand[index + 1] is EmergencyHeater)
+                            else
                             {
-                                target.Add(hand[index + 1]);
+                                CardModel card = cards.TakeRandom(1, p.RunState.Rng.CombatCardSelection).First();
+                                target = [card];
+                                int index = hand.IndexOf(card);
+                                if (index > 0 && hand[index - 1] is EmergencyHeater)
+                                {
+                                    target.Add(hand[index - 1]);
+                                }
+                                if (index < hand.Count - 1 && hand[index + 1] is EmergencyHeater)
+                                {
+                                    target.Add(hand[index + 1]);
+                                }
                             }
                             foreach (CardModel item in target)
                             {
@@ -104,9 +124,15 @@ public class HaroldCraigavon : AbstractSnowyMountainMonster
                         }
                     }
                 }
+                if (AscensionHelper.IsDread())
+                {
+                    await CardPileCmd.AddToCombatAndPreview<EmergencyHeater>(targets, PileType.Hand, 1, null);
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 10, Creature, null);
+                }
             },
-            new SingleAttackIntent(dmg3),
-            new DebuffIntent()
+            AscensionHelper.IsDread()
+                ? [new SingleAttackIntent(dmg3), new DebuffIntent(), new StatusIntent(1), new BuffIntent()]
+                : [new SingleAttackIntent(dmg3), new DebuffIntent()]
         );
         MoveState skill = new MoveState(
             "SKILL",
@@ -125,8 +151,16 @@ public class HaroldCraigavon : AbstractSnowyMountainMonster
                 }
 
                 await Task.WhenAll(list);
+
+                if (AscensionHelper.IsDread())
+                {
+                    await CardPileCmd.AddToCombatAndPreview<EmergencyHeater>(targets, PileType.Hand, 1, null);
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 10, Creature, null);
+                }
             },
-            new MultiAttackIntent(dmg4, CalcRepeatTimes)
+            AscensionHelper.IsDread()
+                ? [new MultiAttackIntent(dmg4, CalcRepeatTimes), new StatusIntent(1), new BuffIntent()]
+                : [new MultiAttackIntent(dmg4, CalcRepeatTimes)]
         );
 
         ConditionalBranchState attackBranchState = new ConditionalBranchState("ATTACKS");

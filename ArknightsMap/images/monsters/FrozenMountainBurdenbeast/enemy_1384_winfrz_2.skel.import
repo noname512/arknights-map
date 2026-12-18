@@ -7,7 +7,7 @@ valid=false
 
 [deps]
 
-source_file="res://ArknightsMap/images/monsters/SnowyMountain/FrozenMountainBurdenbeast/enemy_1384_winfrz_2.skel"
+source_file="res://ArknightsMap/images/monsters/FrozenMountainBurdenbeast/enemy_1384_winfrz_2.skel"
 
 [params]
 
