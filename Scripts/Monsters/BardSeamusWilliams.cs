@@ -8,7 +8,6 @@ using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -48,7 +47,6 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
                 await CreatureCmd.TriggerAnim(Creature, "Attack", 0f);
                 await Cmd.Wait(0.87f);
                 await DamageCmd.Attack(AtkDmg1).WithHitCount(2).FromMonster(this).WithNoAttackerAnim().Execute(null);
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 2, Creature, null);
             },
             new MultiAttackIntent(AtkDmg1, 2)
         );
@@ -59,7 +57,6 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
                 await CreatureCmd.TriggerAnim(Creature, "Attack", 0f);
                 await Cmd.Wait(0.87f);
                 await DamageCmd.Attack(AtkDmg1).FromMonster(this).WithNoAttackerAnim().Execute(null);
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 2, Creature, null);
             },
             new SingleAttackIntent(AtkDmg1)
         );
@@ -70,7 +67,6 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
                 await CreatureCmd.TriggerAnim(Creature, "Attack", 0f);
                 await Cmd.Wait(0.87f);
                 await DamageCmd.Attack(AtkDmg2).WithHitCount(2).FromMonster(this).WithNoAttackerAnim().Execute(null);
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 2, Creature, null);
             },
             new MultiAttackIntent(AtkDmg2, 2)
         );
@@ -81,7 +77,6 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
                 await CreatureCmd.TriggerAnim(Creature, "Attack", 0f);
                 await Cmd.Wait(0.87f);
                 await DamageCmd.Attack(AtkDmg3).WithHitCount(3).FromMonster(this).WithNoAttackerAnim().Execute(null);
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 2, Creature, null);
             },
             new MultiAttackIntent(AtkDmg3, 3)
         );
@@ -151,6 +146,10 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
 
     public override Task OnWindBlow()
     {
+        if (NextMove.Id == "WALK")
+        {
+            return Task.CompletedTask;
+        }
         int pos = CreaturePositions.PositionOfCreature(Creature);
         if (pos == 5)
             SetMoveImmediate((MoveState)MoveStateMachine!.States["ATTACK1"]);

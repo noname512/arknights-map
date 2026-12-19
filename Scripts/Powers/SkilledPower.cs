@@ -28,7 +28,7 @@ public class SkilledPower : ModPowerTemplate
         {
             return 0;
         }
-        return amount * stayedTurns[CreaturePositions.PositionOfCreature(Owner)];
+        return Amount * stayedTurns[CreaturePositions.PositionOfCreature(Owner)];
     }
 
     public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)

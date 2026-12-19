@@ -1,4 +1,5 @@
 using ArknightsMap.Scripts.Cards;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -33,6 +34,10 @@ public class CounterpartFormPower : ModPowerTemplate
 
     public override bool ShouldAllowTargeting(Creature target)
     {
+        if (!LocalContext.IsMe(Target))
+        {
+            return true;
+        }
         UpdateCurrentCards();
         if (DynamicVars["CurrentCards"].IntValue < DynamicVars.Cards.IntValue)
         {
