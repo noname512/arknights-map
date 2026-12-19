@@ -33,7 +33,10 @@ public class SkilledPower : ModPowerTemplate
 
     public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {
-        stayedTurns[CreaturePositions.PositionOfCreature(Owner)]++;
+        if (command.Attacker == Owner && command.DamageProps.HasFlag(ValueProp.Move))
+        {
+            stayedTurns[CreaturePositions.PositionOfCreature(Owner)]++;
+        }
         return Task.CompletedTask;
     }
 }
