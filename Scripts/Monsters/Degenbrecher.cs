@@ -143,7 +143,7 @@ public class Degenbrecher : AbstractSnowyMountainMonster
         float deathAnimLength
     )
     {
-        if ((creature.Monster is Tschaggatta) && (NextMove.Id == "WATCH"))
+        if ((creature.Monster is Tschaggatta) && (!Creature.HasPower<HiddenPower>()))
         {
             SetMoveImmediate((MoveState)MoveStateMachine!.States["JOIN"], true);
         }
