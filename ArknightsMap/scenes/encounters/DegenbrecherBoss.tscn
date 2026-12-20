@@ -17,3 +17,10 @@ position = Vector2(1255, 737)
 
 [node name="7" type="Marker2D" parent="."]
 position = Vector2(1495, 705)
+
+[node name="8" type="Marker2D" parent="."]
+position = Vector2(1735, 737)
+
+[node name="9" type="Marker2D" parent="."]
+position = Vector2(1975, 705)
+
