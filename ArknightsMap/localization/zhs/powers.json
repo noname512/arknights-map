@@ -235,5 +235,8 @@
     "ARKNIGHTS_MAP_POWER_ALL_FLAMES_RETURNED_DOMINION_POWER.description": "每当一张[gold]灭火[/gold]被消耗时，将一张[gold]紫焰[/gold]放入你的[gold]手牌[/gold]。",
     "ARKNIGHTS_MAP_POWER_FLIP_OVER_POWER.title": "翻身",
     "ARKNIGHTS_MAP_POWER_FLIP_OVER_POWER.smartDescription": "[gold]{OwnerName}[/gold]被[gold]暴风雪[/gold]吹动时，打断自身攻击，且下个回合受到的伤害增加。",
-    "ARKNIGHTS_MAP_POWER_FLIP_OVER_POWER.description": "这个敌人被[gold]暴风雪[/gold]吹动时，打断自身攻击，且下个回合受到的伤害增加。"
+    "ARKNIGHTS_MAP_POWER_FLIP_OVER_POWER.description": "这个敌人被[gold]暴风雪[/gold]吹动时，打断自身攻击，且下个回合受到的伤害增加。",
+    "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.title": "寒冰一击",
+    "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.smartDescription": "如果你本回合抽到过[gold]寒冷[/gold]，[gold]{OwnerName}[/gold]造成的伤害提升至[blue]250%[/blue]。",
+    "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.description": "如果你本回合抽到过[gold]寒冷[/gold]，这个敌人造成的伤害提升。"
 }

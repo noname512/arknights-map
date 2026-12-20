@@ -1,4 +1,5 @@
 using ArknightsMap.Scripts.Acts;
+using ArknightsMap.Scripts.Relics;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -206,7 +207,7 @@ public sealed class RandomDoors : ModEventTemplate
 
     private async Task Knights()
     {
-        await PlayerCmd.LoseGold(50, Owner!);
+        await RelicCmd.Obtain<Frighten>(Owner!);
         SetEventFinished();
     }
 
