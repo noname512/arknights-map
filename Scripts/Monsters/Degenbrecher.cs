@@ -27,9 +27,10 @@ public class Degenbrecher : AbstractSnowyMountainMonster
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
     private int BlockedVulNum => 4;
     private int UnblockedVulNum => 2;
-    private int lowStrengthPower => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 12);
+    private int lowStrengthPower => AscensionHelper.IsDread() ? 30 : AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 12);
     private int BasicDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 9, 8);
     private int AdmitRequest => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 24, 20);
+    private int StrengthGain => AscensionHelper.IsDread() ? 3 : 1;
 
     public override async Task AfterAddedToRoom()
     {
@@ -62,7 +63,7 @@ public class Degenbrecher : AbstractSnowyMountainMonster
             {
                 await CreatureCmd.TriggerAnim(Creature, "Attack", 0.5f);
                 await DamageCmd.Attack(BasicDamage).WithHitCount(2).WithNoAttackerAnim().FromMonster(this).Execute(null);
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, StrengthGain, Creature, null);
             },
             new MultiAttackIntent(BasicDamage, 2),
             new BuffIntent()

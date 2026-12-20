@@ -87,8 +87,8 @@ public class Tschaggatta : AbstractSnowyMountainMonster
         MoveState specialMove2 = new MoveState("SUMMON", async targets => { }, new SummonIntent());
 
         ConditionalBranchState startState = new ConditionalBranchState("INIT");
-        startState.AddState(move1, () => CombatState.ContainsMonster<Degenbrecher>() && Creature.SlotName == "6");
-        startState.AddState(specialMove1, () => CombatState.ContainsMonster<Degenbrecher>() && Creature.SlotName == "7");
+        startState.AddState(move1, () => !AscensionHelper.IsDread() && CombatState.ContainsMonster<Degenbrecher>() && Creature.SlotName == "6");
+        startState.AddState(specialMove1, () => !AscensionHelper.IsDread() && CombatState.ContainsMonster<Degenbrecher>() && Creature.SlotName == "7");
         startState.AddState(move1, () => Creature.SlotName == "5");
         startState.AddState(move2, () => Creature.SlotName == "6");
         startState.AddState(move3, () => Creature.SlotName == "7");
