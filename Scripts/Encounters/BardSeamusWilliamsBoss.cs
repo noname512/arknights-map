@@ -1,8 +1,10 @@
 using ArknightsMap.Scripts.Acts;
+using ArknightsMap.Scripts.Dominions;
 using ArknightsMap.Scripts.Monsters;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Dread;
 using MegaCrit.Sts2.Core.Rooms;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -41,4 +43,9 @@ public class BardSeamusWilliamsBoss : AbstractSnowyMountainEncounter
             (ModelDb.Monster<SaintessStatue>().ToMutable(), "R"),
             (ModelDb.Monster<BardSeamusWilliams>().ToMutable(), "6"),
         ];
+
+    public override DominionModel GetDominion()
+    {
+        return ModelDb.Dominion<TrilbyAsherDominion>();
+    }
 }
