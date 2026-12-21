@@ -104,9 +104,9 @@ public class AcceleratorField : ModRelicTemplate
             else if (model is CardModel cardModel)
                 owner = cardModel.Owner;
             else if (model is AfflictionModel afflictionModel)
-                owner = afflictionModel.Card.Owner;
+                owner = afflictionModel.Card?.Owner;
             else if (model is EnchantmentModel enchantmentModel)
-                owner = enchantmentModel.Card.Owner;
+                owner = enchantmentModel.Card?.Owner;
             else if (model is OrbModel orbModel)
                 owner = orbModel.Owner;
 

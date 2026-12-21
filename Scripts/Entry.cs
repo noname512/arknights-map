@@ -22,7 +22,7 @@ public class Entry
 {
     public const string ModId = "ArknightsMap";
     public static readonly Logger Logger = RitsuLibFramework.CreateLogger(ModId);
-    public static bool isDemo = true;
+    public static bool isDemo = false;
 
     public static void Init()
     {
@@ -63,6 +63,7 @@ public class Entry
             {
                 if (SettingsPage.WildsBinding.Read())
                 {
+                    packBuilder.ActEnterUniformPool(1);
                     packBuilder.ActEnterUniformPoolCandidate<Wilds>(1, ctx => true).Apply();
                 }
             }
@@ -79,6 +80,7 @@ public class Entry
             // 有原版地图
             if (SettingsPage.Act2Binding.Read())
             {
+                packBuilder.ActEnterUniformPool(2);
                 if (isDemo)
                 {
                     if (SettingsPage.SnowyMountainBinding.Read())
