@@ -75,6 +75,8 @@ public sealed class SnowyMountain : ModActTemplate
             ModelDb.Encounter<SnowcapAndFrostdilloNormal>(),
             ModelDb.Encounter<CatapultNormal>(),
             ModelDb.Encounter<IcefieldArtsFighterNormal>(),
+            ModelDb.Encounter<IcefieldCasterNormal>(),
+            ModelDb.Encounter<ClockworkPatrollerNormal>(),
             // Elite
             ModelDb.Encounter<TschaggattasElite>(),
             ModelDb.Encounter<GreathornRhuulElite>(),

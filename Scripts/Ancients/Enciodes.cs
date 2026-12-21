@@ -37,6 +37,10 @@ public class Enciodes : ModAncientEventTemplate
             CreateModRelicOption<FixedTurret>(), // 定点炮台
             CreateModRelicOption<Kd4>(), // 以身入局
             CreateModRelicOption<Tenzin>(), // 丹增
+            CreateModRelicOption<RulesOfSurvival>(), // 雪境生存法则
+            CreateModRelicOption<Countergambit>(), // 御敌锋锐
+            CreateModRelicOption<IceBlock>(), // 寒冰屏障
+            CreateModRelicOption<MaintenranceToolbox>(), // 养护工具箱
         ];
 
     // 所有可能的选项

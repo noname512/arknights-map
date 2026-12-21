@@ -13,8 +13,8 @@ namespace ArknightsMap.Scripts.Monsters;
 [RegisterMonster]
 public class FluffySnowball : AbstractSnowyMountainMonster
 {
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 91, 86);
-    public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 105, 100);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 131, 126);
+    public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 145, 140);
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
     private int Dmg1 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 10, 9);
@@ -38,6 +38,7 @@ public class FluffySnowball : AbstractSnowyMountainMonster
             async targets =>
             {
                 await CreatureCmd.Add<Snowchild>(CombatState, "7");
+                await CreatureCmd.Add<Snowchild>(CombatState, "8");
             },
             new SummonIntent()
         );

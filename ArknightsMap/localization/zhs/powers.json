@@ -238,5 +238,8 @@
     "ARKNIGHTS_MAP_POWER_FLIP_OVER_POWER.description": "这个敌人被[gold]暴风雪[/gold]吹动时，打断自身攻击，且下个回合受到的伤害增加。",
     "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.title": "寒冰一击",
     "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.smartDescription": "如果你本回合抽到过[gold]寒冷[/gold]，[gold]{OwnerName}[/gold]造成的伤害提升至[blue]250%[/blue]。",
-    "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.description": "如果你本回合抽到过[gold]寒冷[/gold]，这个敌人造成的伤害提升。"
+    "ARKNIGHTS_MAP_POWER_FROST_STRIKE_POWER.description": "如果你本回合抽到过[gold]寒冷[/gold]，这个敌人造成的伤害提升。",
+    "ARKNIGHTS_MAP_POWER_PATROL_POWER.title": "巡逻",
+    "ARKNIGHTS_MAP_POWER_PATROL_POWER.smartDescription": "拥有[gold]人工制品[/gold]时，[gold]{OwnerName}[/gold]的意图会执行两次。",
+    "ARKNIGHTS_MAP_POWER_PATROL_POWER.description": "拥有[gold]人工制品[/gold]时，这个敌人的意图会执行两次。"
 }

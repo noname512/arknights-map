@@ -15,7 +15,7 @@ public class FluffySnowballWeak : AbstractSnowyMountainEncounter
 
     public override string CustomBgm => "event:/ArknightsMap/music/xsjl_bat_1";
 
-    public override IReadOnlyList<string> Slots => ["6", "7"];
+    public override IReadOnlyList<string> Slots => ["6", "7", "8"];
 
     public override RoomType RoomType => RoomType.Monster;
     public override bool IsWeak => true;
