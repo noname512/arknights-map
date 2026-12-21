@@ -34,11 +34,10 @@ public class Arctosz : ModAncientEventTemplate
             CreateModRelicOption<ByKjeragandrArctosz>(), // 耶拉冈德在上·阿克托斯
             CreateModRelicOption<AncientTome>(), // 旧典籍
             CreateModRelicOption<CollectionRoom>(), // 收藏室
-            CreateModRelicOption<PlanSheet>(), // 计划单
         ];
     private IEnumerable<EventOption> Pool2 =>
         [
-            CreateModRelicOption<MightyFrame>(), // 蛮力之躯
+            CreateModRelicOption<PlanSheet>(), // 计划单
             CreateModRelicOption<HuntingTools>(), // 狩猎工具
             CreateModRelicOption<WeightedPlate>(), // 配重片
             CreateModRelicOption<BlizzardCrossbow>(), // 风雪连弩
@@ -48,6 +47,7 @@ public class Arctosz : ModAncientEventTemplate
             CreateModRelicOption<OffensiveInstinct>(), // 进攻本能
             CreateModRelicOption<AncientHeritage>(), // 古老传承
             CreateModRelicOption<Overexertion>(), // 超负荷
+            CreateModRelicOption<MightyFrame>(), // 蛮力之躯
         ];
 
     // 所有可能的选项
@@ -59,7 +59,7 @@ public class Arctosz : ModAncientEventTemplate
         List<EventOption> Pool1 = Pool1Single.ToList();
         if (Owner!.RunState.Players.Count > 1)
         {
-            Pool1.Add(CreateModRelicOption<TriClanCouncil>());
+            Pool1.Add(CreateModRelicOption<TriClanCouncil>());  // 三族议会
         }
         return [Rng.NextItem(Pool1)!, Rng.NextItem(Pool2)!, Rng.NextItem(Pool3)!];
     }
