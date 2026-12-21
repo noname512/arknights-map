@@ -22,7 +22,7 @@ public class Entry
 {
     public const string ModId = "ArknightsMap";
     public static readonly Logger Logger = RitsuLibFramework.CreateLogger(ModId);
-    public static bool isDemo = false;
+    public static bool isDemo = true;
 
     public static void Init()
     {
@@ -64,34 +64,34 @@ public class Entry
                 if (SettingsPage.WildsBinding.Read())
                 {
                     packBuilder.ActEnterUniformPool(1);
-                    packBuilder.ActEnterUniformPoolCandidate<Wilds>(1, ctx => true).Apply();
+                    packBuilder.ActEnterUniformPoolCandidate<Wilds>(1, ctx => true);
                 }
             }
             else
             {
                 if (SettingsPage.WildsBinding.Read())
                 {
-                    packBuilder.ActEnterForce<Wilds>(1, 100, ctx => true).Apply();
+                    packBuilder.ActEnterForce<Wilds>(1, 100, ctx => true);
                 }
             }
         }
         // act 3
         {
             // 有原版地图
-            if (SettingsPage.Act2Binding.Read())
+            if (SettingsPage.Act3Binding.Read())
             {
                 packBuilder.ActEnterUniformPool(2);
                 if (isDemo)
                 {
                     if (SettingsPage.SnowyMountainBinding.Read())
                     {
-                        packBuilder.ActEnterUniformPoolCandidate<SnowyMountain>(2, ctx => true).Apply();
+                        packBuilder.ActEnterUniformPoolCandidate<SnowyMountain>(2, ctx => true);
                     }
                 }
 
                 if (SettingsPage.LateranoBinding.Read())
                 {
-                    packBuilder.ActEnterUniformPoolCandidate<Laterano>(2, ctx => true).Apply();
+                    packBuilder.ActEnterUniformPoolCandidate<Laterano>(2, ctx => true);
                 }
             }
             else
@@ -102,13 +102,13 @@ public class Entry
                     if (SettingsPage.SnowyMountainBinding.Read())
                     {
                         validActs.Add(res =>
-                            packBuilder.ActEnterForce<SnowyMountain>(2, 100, ctx => ctx.Rng.NextInt(res) == 0).Apply());
+                            packBuilder.ActEnterForce<SnowyMountain>(2, 100, ctx => ctx.Rng.NextInt(res) == 0));
                     }
                 }
 
                 if (SettingsPage.LateranoBinding.Read())
                 {
-                    validActs.Add(res => packBuilder.ActEnterForce<Laterano>(2, 100, ctx => ctx.Rng.NextInt(res) == 0).Apply());
+                    validActs.Add(res => packBuilder.ActEnterForce<Laterano>(2, 100, ctx => ctx.Rng.NextInt(res) == 0));
                 }
                 for (int i = 0; i < validActs.Count; i++)
                 {
@@ -116,5 +116,6 @@ public class Entry
                 }
             }
         }
+        packBuilder.Apply();
     }
 }
