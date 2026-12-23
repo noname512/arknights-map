@@ -1,0 +1,77 @@
+using ArknightsMap.Scripts.Cards;
+using ArknightsMap.Scripts.Powers;
+using MegaCrit.Sts2.Core.Animation;
+using MegaCrit.Sts2.Core.Bindings.MegaSpine;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Scaffolding.Content;
+
+namespace ArknightsMap.Scripts.Monsters;
+
+[RegisterMonster]
+public class Pool : ModMonsterTemplate
+{
+    
+
+
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
+    public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
+
+    public override async Task AfterAddedToRoom() { }
+
+    public override bool ShouldDie(Creature creature)
+    {
+        if (creature != Creature) return true;
+        return false;
+    }
+
+    public int Water => (int)(Creature.MaxHp * 0.2f);
+
+    // 怪物场景
+    public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
+
+    private string GetAttackSfx() => "Attack";
+
+    protected override MonsterMoveStateMachine GenerateMoveStateMachine()
+    {
+        List<MonsterState> list = new List<MonsterState>();
+
+        MoveState water = new MoveState(
+            "WATER",
+            async targets =>
+            {
+                await CreatureCmd.Heal(Creature, Water, true);
+            },
+            new BuffIntent()
+        );
+        return new MonsterMoveStateMachine(list, water);
+    }
+
+    public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    {
+        if (side == CombatSide.Enemy && Creature.CurrentHp == Creature.MaxHp)
+        {
+            await CreatureCmd.Damage(choiceContext, Creature, Creature.MaxHp-1, ValueProp.Unblockable, Creature);
+            foreach (Creature c in participants)
+            {
+                if (c.Monster is not Pool || c.Player is not null)
+                {
+                    await PowerCmd.Apply<InPlayPower>(choiceContext, c, 1, Creature, null);
+                }
+            }
+        }
+    }
+
+    
+}
