@@ -122,7 +122,7 @@
     "ARKNIGHTS_MAP_RELIC_ROPER.description": "你每打出{Time}张[gold]攻击牌[/gold]，获得1层[gold]缓冲[/gold]。",
     "ARKNIGHTS_MAP_RELIC_ROPER.flavor": "",
     "ARKNIGHTS_MAP_RELIC_ROTATING_KNIFE.title": "回旋猎刃",
-    "ARKNIGHTS_MAP_RELIC_ROTATING_KNIFE.description": "你每个回合第一次打出1张单目标的攻击牌后，对所有敌人各打出1张伤害减半的复制。",
+    "ARKNIGHTS_MAP_RELIC_ROTATING_KNIFE.description": "下一张单目标的攻击牌打出后，对所有敌人各打出1张伤害减半的复制。适用后在{Turn}回合后恢复。",
     "ARKNIGHTS_MAP_RELIC_ROTATING_KNIFE.flavor": "",
     "ARKNIGHTS_MAP_RELIC_NOMADIC_LIFE.title": "游牧习性",
     "ARKNIGHTS_MAP_RELIC_NOMADIC_LIFE.description": "拾起后，累计完成5种类的房间后，你的回合开始时，获得{energyPrefix:energyIcons(1)}。",

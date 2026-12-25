@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace ArknightsMap.Scripts.Relics;
@@ -22,11 +23,17 @@ public sealed class RotatingKnife : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Turn", 3)];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
 
     public bool HasTriggered = false;
+
+    public override bool ShowCounter => true;
+
+    [SavedProperty] public int Turn { get; set; } 
+
+    public override int DisplayAmount => Turn;
 
     public override RelicAssetProfile AssetProfile =>
         new(
@@ -42,30 +49,40 @@ public sealed class RotatingKnife : ModRelicTemplate
     {
         if (cardPlay.Card.Owner == Owner 
         && cardPlay.Card.Type == CardType.Attack 
-        && cardPlay.Card.TargetType == TargetType.AnyEnemy)
+        && cardPlay.Card.TargetType == TargetType.AnyEnemy
+        && Turn >= 3)
         {
             if (!HasTriggered)
             {
                 HasTriggered = true;
                 CardModel c = cardPlay.Card.CreateClone();
                 c.AddKeyword(Utils.HalfKeyword.Keyword);
-                foreach (Creature? cr in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+                var enemies = Owner.Creature.CombatState!
+                .GetOpponentsOf(Owner.Creature).ToList();
+                foreach (Creature? cr in enemies)
                 {
-                    if (cr is not null)
-                    {
-                        CardModel crcopy = c.CreateClone();
-                        await CardCmd.AutoPlay(choiceContext, crcopy, cr, AutoPlayType.Default);
-                        await CardPileCmd.RemoveFromCombat(crcopy);
-                    }
+                    if (cr is null || !cr.IsAlive) continue;
+                    CardModel crcopy = c.CreateClone();
+                    await CardCmd.AutoPlay(choiceContext, crcopy, cr, AutoPlayType.Default);
+                    await CardPileCmd.RemoveFromCombat(crcopy);
                 }
             }
+            Turn = 0;
+            InvokeDisplayAmountChanged();
         }
     }
+
+    
 
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side == CombatSide.Player)
         {
+            if (Turn < 3)
+            {
+                Turn++;
+            }
+            InvokeDisplayAmountChanged();
             HasTriggered = false;
         }
     }
