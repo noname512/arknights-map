@@ -34,6 +34,7 @@ public class Bagpipe : ModAncientEventTemplate
             RunHistoryIconOutlinePath: $"res://ArknightsMap/images/ancients/{GetType().Name}/avatar.png"
         );
 
+    
     public override void CalculateVars()
     {
         var store = RitsuLibFramework.GetDataStore(Entry.ModId);

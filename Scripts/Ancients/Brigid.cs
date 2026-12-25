@@ -31,7 +31,7 @@ public class Brigid : ModAncientEventTemplate
             RunHistoryIconPath: $"res://ArknightsMap/images/ancients/{GetType().Name}/avatar.png",
             RunHistoryIconOutlinePath: $"res://ArknightsMap/images/ancients/{GetType().Name}/avatar.png"
         );
-
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Beer", 0)];
     public override void CalculateVars()
     {
         var store = RitsuLibFramework.GetDataStore(Entry.ModId);
@@ -59,21 +59,14 @@ public class Brigid : ModAncientEventTemplate
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
         List<EventOption> list = SinglePlayerChoice.ToList();
-        List<EventOption> MultiList = AllPossibleOptions.ToList();
-        
+        list.UnstableShuffle(Rng);
+        list = list.Take(3).ToList();
         if (Owner!.RunState.Players.Count > 1)
         {
-            list.UnstableShuffle(Rng);
-            list = list.Take(3).ToList();
-            return list;
+            list = list.Take(2).ToList();
+            list.Add(CreateModRelicOption<RotateAndRotate>());
         }
-        else
-        {
-            MultiList.UnstableShuffle(Rng);
-            MultiList = MultiList.Take(3).ToList();
-            return MultiList;
-        }
-        
+        return list;
     }
 
     public override bool IsValidForAct(ActModel act)
