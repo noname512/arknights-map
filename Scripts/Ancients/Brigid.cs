@@ -11,16 +11,14 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace ArknightsMap.Scripts.Ancients;
 
-//[RegisterSharedAncient]
-public class Bligid : ModAncientEventTemplate
+[RegisterSharedAncient]
+public class Brigid : ModAncientEventTemplate
 {
     // 选项按钮颜色
     public override Color ButtonColor => new(0.65f, 0.29f, 0.22f, 0.5f);
 
     // 对话框颜色
     public override Color DialogueColor => new(0.81f, 0.36f, 0.27f);
-
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Beer", 0)];
 
     // 自定义场景的路径
     public override EventAssetProfile AssetProfile => new(BackgroundScenePath: $"res://ArknightsMap/scenes/ancients/{GetType().Name}.tscn");
@@ -44,35 +42,38 @@ public class Bligid : ModAncientEventTemplate
     public override IEnumerable<EventOption> AllPossibleOptions =>
         [
             .. SinglePlayerChoice,
-            CreateModRelicOption<OfferAssistance>(), //施以援手
+            CreateModRelicOption<RotateAndRotate>(), //“转呀转”
         ];
 
     public IEnumerable<EventOption> SinglePlayerChoice =>
         [
-            CreateModRelicOption<HighImpactAssault>(), //高效冲击
-            CreateModRelicOption<TheSpear>(), //破城矛
-            CreateModRelicOption<LockedBreechBurst>(), //闭膛连发
-            CreateModRelicOption<LandenBeer>(), //兰登佳酿
-            CreateModRelicOption<PreciseReloading>(), //精密填弹
-            CreateModRelicOption<EjectionBullet>(), //弹射弹药
-            CreateModRelicOption<Haystack>(), //干草垛
-            CreateModRelicOption<WheatEar>(), //麦穗
-            CreateModRelicOption<StarrySkyPhoto>(), //星空照片
-            CreateModRelicOption<MartialTradition>(), //军事传统
+            CreateModRelicOption<AbandonedKing>(), //“放逐王遗恨”
+            CreateModRelicOption<RotatingKnife>(), //回旋猎刃
+            CreateModRelicOption<NeverStop>(), //永不停歇
+            CreateModRelicOption<Roper>(), //结绳老手
+            CreateModRelicOption<Tamed>(), //“所驯服的”
+            CreateModRelicOption<NomadicLife>(), //游牧习性
         ];
 
     // 生成选项
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
         List<EventOption> list = SinglePlayerChoice.ToList();
-        list.UnstableShuffle(Rng);
-        list = list.Take(3).ToList();
+        List<EventOption> MultiList = AllPossibleOptions.ToList();
+        
         if (Owner!.RunState.Players.Count > 1)
         {
-            list = list.Take(2).ToList();
-            list.Add(CreateModRelicOption<OfferAssistance>());
+            list.UnstableShuffle(Rng);
+            list = list.Take(3).ToList();
+            return list;
         }
-        return list;
+        else
+        {
+            MultiList.UnstableShuffle(Rng);
+            MultiList = MultiList.Take(3).ToList();
+            return MultiList;
+        }
+        
     }
 
     public override bool IsValidForAct(ActModel act)

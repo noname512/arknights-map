@@ -60,7 +60,7 @@ public sealed class Wilds : ModActTemplate
         {
             ModelDb.AncientEvent<Reed>(), // 苇草
             ModelDb.AncientEvent<Bagpipe>(), // 风笛
-            ModelDb.AncientEvent<Tezcatara>(), // 稻草人
+            ModelDb.AncientEvent<Brigid>(), // 布莉吉
         };
 
     public override IEnumerable<EncounterModel> BossDiscoveryOrder =>

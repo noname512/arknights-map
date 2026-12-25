@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace ArknightsMap.Scripts.Relics;
 
@@ -21,11 +22,14 @@ public sealed class Roper : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Time", 9)];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
 
-    public int AttackTime = 0;
+    public override bool ShowCounter => true;
+
+    [SavedProperty]
+    public int AttackTime { get; set; } 
 
     public override int DisplayAmount => AttackTime;
 
@@ -44,7 +48,7 @@ public sealed class Roper : ModRelicTemplate
         if (cardPlay.Card.Owner == Owner && cardPlay.Card.Type == CardType.Attack)
         {
             AttackTime++;
-            if (AttackTime >= 12)
+            if (AttackTime >= DynamicVars["Time"].BaseValue)
             {
                 await PowerCmd.Apply<BufferPower>(choiceContext, Owner.Creature, 1, Owner.Creature, null);
                 AttackTime = 0;
