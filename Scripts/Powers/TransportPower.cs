@@ -41,14 +41,18 @@ public class TransportPower : ModPowerTemplate
                     chosen.DynamicVars.Damage.UpgradeValueBy(Amount);
                 }
             }
-        }
-    }
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (participants.Contains(Owner))
-        {
-            if (participants.Count(c => c.Player != null) == 1)
+            //传过去
+            List<Creature> participants = new();
+            foreach (Creature c in Owner.CombatState!.GetTeammatesOf(Owner))
+            {
+                if (c.Player != null)
+                {
+                    participants.Add(c);
+                }
+            }
+
+            if (participants.Count == 0)
             {
                 await PowerCmd.Apply<TransportPower>(choiceContext, Owner, 3, Owner, null);
             }

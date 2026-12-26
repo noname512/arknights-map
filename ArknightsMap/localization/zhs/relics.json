@@ -127,8 +127,11 @@
     "ARKNIGHTS_MAP_RELIC_NOMADIC_LIFE.title": "游牧习性",
     "ARKNIGHTS_MAP_RELIC_NOMADIC_LIFE.description": "拾起后，累计完成5种类的房间后，你的回合开始时，获得{energyPrefix:energyIcons(1)}。",
     "ARKNIGHTS_MAP_RELIC_NOMADIC_LIFE.flavor": "",
+    "ARKNIGHTS_MAP_RELIC_ANNOUNCEMENT.title": "紧急撤离通知",
+    "ARKNIGHTS_MAP_RELIC_ANNOUNCEMENT.description": "你受到一次未被格挡的伤害后，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+    "ARKNIGHTS_MAP_RELIC_ANNOUNCEMENT.flavor": "",
     "ARKNIGHTS_MAP_RELIC_ROTATE_AND_ROTATE.title": "转呀转",
-    "ARKNIGHTS_MAP_RELIC_ROTATE_AND_ROTATE.description": "你的回合开始时，使手牌中一张随机攻击牌的伤害增加3点，在回合结束时，增加3点并扔出去！",
+    "ARKNIGHTS_MAP_RELIC_ROTATE_AND_ROTATE.description": "你的回合开始时，使手牌中一张随机攻击牌的伤害增加3点，然后该能力增加3点并扔向队友！",
     "ARKNIGHTS_MAP_RELIC_ROTATE_AND_ROTATE.flavor": "",
 
     "-----Pramanix-----": "初雪遗物",

@@ -25,7 +25,7 @@ public class Tamed : ModRelicTemplate
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<TamePower>()];
 
     public override RelicAssetProfile AssetProfile =>
         new(
