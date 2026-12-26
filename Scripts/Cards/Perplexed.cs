@@ -83,11 +83,11 @@ public class Perplexed : ModCardTemplate
         {
             return 1m;
         }
-        if (!Owner.PlayerCombatState!.Hand.Cards.Contains(this))
-        {
-            return 1m;
-        }
-        return 0.5m;
+        var hand = Owner.PlayerCombatState!.Hand.Cards;
+        foreach (var c in hand)
+            if (c is Perplexed)
+                return ReferenceEquals(c, this) ? 0.5m : 1m;
+        return 1m;
     }
 
     public override bool HasTurnEndInHandEffect => true;

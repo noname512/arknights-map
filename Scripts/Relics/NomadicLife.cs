@@ -80,6 +80,10 @@ public sealed class NomadicLife : ModRelicTemplate
         {
             return amount;
         }
+        if (RoomCount < 5)
+        {
+            return amount;
+        }
         return amount + DynamicVars.Energy.IntValue;
     }
 

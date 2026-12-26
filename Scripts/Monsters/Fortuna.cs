@@ -26,7 +26,7 @@ public class Fortuna : AbstractSankta
 
     private int Damage02 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 15);
 
-    private int Strength => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 3, 2);
+    private int Strength => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 2, 2);
     public int Time = 6;
 
     // 怪物场景

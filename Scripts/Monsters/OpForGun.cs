@@ -30,13 +30,13 @@ public class OpForGun : AbstractSankta
     public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.DoubleBoss, 520, 520);
     public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.DoubleBoss, 520, 520);
 
-    private int run => AscensionHelper.GetValueIfAscension(AscensionLevel.DoubleBoss, 25, 25);
+    private int run => AscensionHelper.GetValueIfAscension(AscensionLevel.DoubleBoss, 20, 20);
 
     private int multi_attack => AscensionHelper.GetValueIfAscension(AscensionLevel.DoubleBoss, 5, 4);
 
     public int Attack_Time { get; private set; } = AscensionHelper.IsDread() ? 3 : 2;
 
-    public int Artifact_Num { get; private set; } = AscensionHelper.IsDread() ? 3 : 2;
+    public int Artifact_Num { get; private set; } = 2;
 
     private bool IsSlotOccupied(string slot) => CombatState.Enemies.Any(c => c.SlotName == slot);
 
