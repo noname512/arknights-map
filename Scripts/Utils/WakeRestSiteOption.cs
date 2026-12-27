@@ -22,9 +22,7 @@ public class WakeRestSiteOption(Player owner) : ModRestSiteOptionTemplate(owner)
         RelicModel r = Owner.GetRelic<Wakemen>();
         if (r != null && r is Wakemen wake)
         {
-            wake.Plate += 5;
-            wake.InvokeDisplayAmountChanged();
-
+            wake.AddPlate(5);
         }
 
         return true;

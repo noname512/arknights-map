@@ -31,6 +31,12 @@ public class Wakemen : ModRelicTemplate
             // 大图标（原版256x256）
             BigIconPath: $"res://ArknightsMap/images/relics/{GetType().Name}.png"
         );
+    
+    public void AddPlate(int amount)
+    {
+        Plate += amount;
+        InvokeDisplayAmountChanged();
+    }
 
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
