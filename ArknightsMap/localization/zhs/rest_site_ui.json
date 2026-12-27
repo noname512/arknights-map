@@ -1,4 +1,6 @@
 {
-    "OPTION_ARKNIGHTS_MAP_REST_SITE_UI_PASS.name": "传递",
+  "OPTION_ARKNIGHTS_MAP_REST_SITE_UI_WAKE.name": "还火",
+  "OPTION_ARKNIGHTS_MAP_REST_SITE_UI_WAKE.description": "失去3点最大生命，使战斗开始时获得5点[gold]覆甲[/gold]。",
+  "OPTION_ARKNIGHTS_MAP_REST_SITE_UI_PASS.name": "传递",
     "OPTION_ARKNIGHTS_MAP_REST_SITE_UI_PASS.description": "将一张卡牌和本遗物传递{HasTarget:给{Name}|出去}。"
 }

@@ -37,12 +37,17 @@ public class TheSounds : ModRelicTemplate
             return 0m;
         if (power is StrengthPower || power is TemporaryStrengthPower || power is DexterityPower || power is TemporaryDexterityPower)
         {
-            Flash();
-            _usedThisCombat = true;
-            Status = RelicStatus.Disabled; // 这行只管变灰，别拿来当开关
             return 1m;
         }
         return 0m;
+    }
+    
+    
+    public override async Task AfterModifyingPowerAmountGiven(PowerModel power)
+    {
+        Flash();
+        _usedThisCombat = true;
+        Status = RelicStatus.Disabled;
     }
 
     public override Task AfterPlayerTurnStartEarly(PlayerChoiceContext choiceContext, Player player)

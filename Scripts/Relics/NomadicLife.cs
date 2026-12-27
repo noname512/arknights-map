@@ -80,7 +80,7 @@ public sealed class NomadicLife : ModRelicTemplate
         {
             return amount;
         }
-        if (RoomCount < 5)
+        if (RoomCount < 6)
         {
             return amount;
         }

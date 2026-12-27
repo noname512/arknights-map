@@ -23,7 +23,7 @@ public sealed class AbandonedKing : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(3)];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
 
@@ -45,11 +45,11 @@ public sealed class AbandonedKing : ModRelicTemplate
     .Any(e => e.Receiver == Owner.Creature
         && e.Result.UnblockedDamage > 0
         && e.HappenedLastPlayerTurn(Owner)
-        && e.Dealer?.Side == CombatSide.Enemy);
+        );
 
         if (lostHpLastTurn)
         {
-            await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 2, Owner.Creature, null);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars.Strength.BaseValue, Owner.Creature, null);
         }
     }
 }

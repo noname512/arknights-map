@@ -23,7 +23,7 @@ public sealed class RotatingKnife : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Turn", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Turn", 2)];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
 

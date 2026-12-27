@@ -54,6 +54,7 @@ public class Brigid : ModAncientEventTemplate
             CreateModRelicOption<Tamed>(), //“所驯服的”
             CreateModRelicOption<NomadicLife>(), //游牧习性
             CreateModRelicOption<Announcement>(), //紧急撤离公告
+            CreateModRelicOption<Wakemen>() //守灵人
         ];
 
     // 生成选项

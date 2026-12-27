@@ -2,6 +2,9 @@
   "ARKNIGHTS_MAP_KEYWORD_USE_ONCE_KEYWORD.title": "一次性",
   "ARKNIGHTS_MAP_KEYWORD_USE_ONCE_KEYWORD.description": "这张牌使用后将被从牌组中移除。",
 
+  "ARKNIGHTS_MAP_KEYWORD_WAKE_KEYWORD.title": "还火",
+  "ARKNIGHTS_MAP_KEYWORD_WAKE_KEYWORD.description": "失去3点最大生命，使战斗开始时获得5点[gold]覆甲[/gold]。",
+
   "ARKNIGHTS_MAP_KEYWORD_HALF_KEYWORD.title": "减半",
   "ARKNIGHTS_MAP_KEYWORD_HALF_KEYWORD.description": "这张牌的伤害减半。"
 
