@@ -97,19 +97,43 @@ public class MinosSpearSoilder : AbstractMinosMonster
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {
-        AnimState idleState = new AnimState("B_Idle", isLooping: true);
-        AnimState attackState = new AnimState("B_Attack");
-        AnimState moveState = new AnimState("B_Move");
-        AnimState dieState = new AnimState("B_Die");
+        AnimState idleState = new AnimState("Idle", isLooping: true);
+        AnimState attackState = new AnimState("Attack");
+        AnimState dieState = new AnimState("Die");
+        AnimState changeState = new AnimState("Change");
 
-        attackState.NextState = idleState;
-        moveState.NextState = idleState;
+        AnimState idle2State = new AnimState("Idle_2", isLooping: true);
+        AnimState attack2State = new AnimState("Attack_2");
+        AnimState die2State = new AnimState("Die_2");
+        
+        
+
+        
 
         CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
         creatureAnimator.AddAnyState("Attack", attackState);
-        creatureAnimator.AddAnyState("Move", moveState);
-        creatureAnimator.AddAnyState("Dead", dieState);
+        creatureAnimator.AddAnyState("Idle", idleState);
+        creatureAnimator.AddAnyState("Die", dieState);
+        creatureAnimator.AddAnyState("Attack_2", attack2State);
+        creatureAnimator.AddAnyState("Idle_2", idle2State);
+        creatureAnimator.AddAnyState("Die_2", die2State);
+
+        creatureAnimator.AddAnyState("Change", changeState);
 
         return creatureAnimator;
+    }
+
+    public override Task BeforeDeath(Creature creature)
+    {
+        if (HasSpear)
+        {
+            CreatureCmd.TriggerAnim(creature, "Die", 0.5f);
+        }
+        else
+        {
+            CreatureCmd.TriggerAnim(creature, "Die_2", 0.5f);
+        }
+        
+        return Task.CompletedTask;
     }
 }
