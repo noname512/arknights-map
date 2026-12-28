@@ -8,6 +8,8 @@ using STS2RitsuLib.Scaffolding.Content;
 
 public abstract class AbstractMinosMonster : ModMonsterTemplate
 {
+
+    protected bool IsInPlay => Creature.HasPower<InPlayPower>();
     
 
     public override Task BeforeDeath(Creature creature)

@@ -1,0 +1,115 @@
+using ArknightsMap.Scripts.Powers;
+using ArknightsMap.Scripts.Utils;
+using MegaCrit.Sts2.Core.Animation;
+using MegaCrit.Sts2.Core.Bindings.MegaSpine;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Scaffolding.Content;
+
+namespace ArknightsMap.Scripts.Monsters;
+
+[RegisterMonster]
+public class MinosSpearSoilder : AbstractMinosMonster
+{
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 68, 68);
+    public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 72, 72);
+
+    private int SpearDmg => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 16, 15);
+
+    private int KnifeDmg => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 16, 15);
+
+    public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
+    
+    public bool HasSpear => Creature.HasPower<NeverMissPower>();
+
+    public override async Task AfterAddedToRoom()
+    {
+        await PowerCmd.Apply<NeverMissPower>(new ThrowingPlayerChoiceContext(), Creature, 1 , Creature, null);
+    }
+
+    protected override MonsterMoveStateMachine GenerateMoveStateMachine()
+    {
+        List<MonsterState> list = new List<MonsterState>();
+        MoveState attack_spear = new MoveState(
+            "ATTACK_SPEAR",
+           async targets =>
+            {
+                await DamageCmd
+                    .Attack(SpearDmg)
+                    .FromMonster(this)
+                    .WithAttackerAnim("Attack", 0.5f)
+                    .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}")
+                    .Execute(null);
+
+                if (IsInPlay)
+                {
+                    await PowerCmd.Remove<NeverMissPower>(Creature);
+                }    
+            },
+            new SingleAttackIntent(SpearDmg)
+        );
+
+        MoveState attack_knife = new MoveState(
+            "ATTACK_KNIFE",
+           async targets =>
+            {
+                await DamageCmd
+                    .Attack(KnifeDmg)
+                    .FromMonster(this)
+                    .WithAttackerAnim("Attack", 0.5f)
+                    .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}")
+                    .Execute(null);
+            },
+            new SingleAttackIntent(KnifeDmg)
+        );
+
+        ConditionalBranchState attackBranch1 = new ConditionalBranchState("ATTACK_BRANCH1");
+        attackBranch1.AddState(attack_spear, () => HasSpear);
+        attackBranch1.AddState(attack_knife, () => !HasSpear);
+
+        attack_spear.FollowUpState = attackBranch1;
+        attack_knife.FollowUpState = attackBranch1;
+
+        list.Add(attack_spear);
+        list.Add(attack_knife);
+        list.Add(attackBranch1);
+
+        return new MonsterMoveStateMachine(list, attack_spear);
+    }
+
+    public override decimal ModifyBlockMultiplicative(Creature target, decimal block, ValueProp props, CardModel? cardSource, CardPlay? cardPlay)
+    {
+        if (IsInPlay)
+        {
+            return 0m;
+        }
+        return base.ModifyBlockMultiplicative(target, block, props, cardSource, cardPlay);
+    }
+
+    public override CreatureAnimator GenerateAnimator(MegaSprite controller)
+    {
+        AnimState idleState = new AnimState("B_Idle", isLooping: true);
+        AnimState attackState = new AnimState("B_Attack");
+        AnimState moveState = new AnimState("B_Move");
+        AnimState dieState = new AnimState("B_Die");
+
+        attackState.NextState = idleState;
+        moveState.NextState = idleState;
+
+        CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
+        creatureAnimator.AddAnyState("Attack", attackState);
+        creatureAnimator.AddAnyState("Move", moveState);
+        creatureAnimator.AddAnyState("Dead", dieState);
+
+        return creatureAnimator;
+    }
+}
