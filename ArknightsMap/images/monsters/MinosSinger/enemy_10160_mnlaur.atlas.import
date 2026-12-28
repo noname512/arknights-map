@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://d4jogcvh3bnnh"
+path="res://.godot/imported/enemy_10160_mnlaur.atlas-c63254b624466d66665fb175fdfc61a3.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosSinger/enemy_10160_mnlaur.atlas"
+dest_files=["res://.godot/imported/enemy_10160_mnlaur.atlas-c63254b624466d66665fb175fdfc61a3.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

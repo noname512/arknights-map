@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://bu6x2q5tftc20"
+path="res://.godot/imported/enemy_1010_demon.atlas-8c2fd264ec4bdd21cccfb7db46c4ca6e.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/SakarzBlademan/enemy_1010_demon.atlas"
+dest_files=["res://.godot/imported/enemy_1010_demon.atlas-8c2fd264ec4bdd21cccfb7db46c4ca6e.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

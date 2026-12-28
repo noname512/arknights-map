@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://e3mfm5nqyt8d"
+path="res://.godot/imported/enemy_1581_mnchrs.atlas-4c1456986ca333743b6b426e4d90b831.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/Ithakos/enemy_1581_mnchrs.atlas"
+dest_files=["res://.godot/imported/enemy_1581_mnchrs.atlas-4c1456986ca333743b6b426e4d90b831.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

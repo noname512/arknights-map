@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://bssqmc52bfnn8"
+path="res://.godot/imported/enemy_10156_mncrer.atlas-1cfa740a1acd5b33b3edb4552c9c081e.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosStudent/enemy_10156_mncrer.atlas"
+dest_files=["res://.godot/imported/enemy_10156_mncrer.atlas-1cfa740a1acd5b33b3edb4552c9c081e.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

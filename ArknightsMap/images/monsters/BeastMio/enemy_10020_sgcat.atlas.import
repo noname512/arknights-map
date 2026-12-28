@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://desnjqc5lkkyx"
+path="res://.godot/imported/enemy_10020_sgcat.atlas-088e8ec788db3dd1708f761e1cc0a1ee.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/BeastMio/enemy_10020_sgcat.atlas"
+dest_files=["res://.godot/imported/enemy_10020_sgcat.atlas-088e8ec788db3dd1708f761e1cc0a1ee.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

@@ -73,5 +73,23 @@ public class Pool : ModMonsterTemplate
         }
     }
 
+    bool _hit;
+    public override decimal ModifyHpLostAfterOstyLate(Creature t, decimal a, ValueProp p,
+        Creature? d, CardModel? c, DamagePreviewTiming tm)
+    {
+        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None) return a;
+        _hit = true;
+        return 0m;
+    }
+    public override async Task AfterModifyingHpLostAfterOsty()
+    {
+        if (!_hit) return;
+        _hit = false;
+        await CreatureCmd.Heal(Creature, Water, true);
+    }
+
+    
+
+
     
 }

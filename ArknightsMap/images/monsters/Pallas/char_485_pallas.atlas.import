@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://c5loe6scykc1q"
+path="res://.godot/imported/char_485_pallas.atlas-5aba6b74ab2a72e2eadf707ce326bdd6.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/Pallas/char_485_pallas.atlas"
+dest_files=["res://.godot/imported/char_485_pallas.atlas-5aba6b74ab2a72e2eadf707ce326bdd6.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

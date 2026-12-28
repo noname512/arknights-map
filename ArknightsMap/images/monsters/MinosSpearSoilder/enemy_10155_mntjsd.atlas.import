@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://ec8rqcrk4qu"
+path="res://.godot/imported/enemy_10155_mntjsd.atlas-1104c989a5c4664ab7f5ec737ff299b9.spatlas"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosSpearSoilder/enemy_10155_mntjsd.atlas"
+dest_files=["res://.godot/imported/enemy_10155_mntjsd.atlas-1104c989a5c4664ab7f5ec737ff299b9.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

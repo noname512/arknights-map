@@ -1,0 +1,13 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://cthc3j7xfvdyl"
+valid=false
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/BeastMio/enemy_10020_sgcat.skel"
+
+[params]
+

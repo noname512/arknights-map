@@ -1,0 +1,13 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dl3pslp0uugdj"
+valid=false
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/Ithakos/enemy_1581_mnchrs.skel"
+
+[params]
+

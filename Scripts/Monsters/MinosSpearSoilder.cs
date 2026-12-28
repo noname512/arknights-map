@@ -65,7 +65,7 @@ public class MinosSpearSoilder : AbstractMinosMonster
                 await DamageCmd
                     .Attack(KnifeDmg)
                     .FromMonster(this)
-                    .WithAttackerAnim("Attack", 0.5f)
+                    .WithAttackerAnim("Attack_2", 0.5f)
                     .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}")
                     .Execute(null);
             },
@@ -86,13 +86,13 @@ public class MinosSpearSoilder : AbstractMinosMonster
         return new MonsterMoveStateMachine(list, attack_spear);
     }
 
-    public override decimal ModifyBlockMultiplicative(Creature target, decimal block, ValueProp props, CardModel? cardSource, CardPlay? cardPlay)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (IsInPlay)
+        if (IsInPlay && dealer == Creature)
         {
             return 0m;
         }
-        return base.ModifyBlockMultiplicative(target, block, props, cardSource, cardPlay);
+        return base.ModifyDamageMultiplicative(target, amount, props, dealer, cardSource, cardPlay);
     }
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
@@ -106,10 +106,10 @@ public class MinosSpearSoilder : AbstractMinosMonster
         AnimState attack2State = new AnimState("Attack_2");
         AnimState die2State = new AnimState("Die_2");
         
-        
-
-        
-
+        attackState.AddNextState(idleState);
+        attack2State.AddNextState(idle2State);
+        changeState.AddNextState(idle2State);
+    
         CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
         creatureAnimator.AddAnyState("Attack", attackState);
         creatureAnimator.AddAnyState("Idle", idleState);

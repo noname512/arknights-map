@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://csw8rw744ulcd"]
+
+[ext_resource type="Texture2D" uid="uid://df6u1ra0fyjl4" path="res://ArknightsMap/images/monsters/Pool/Pool.png" id="1_oh6vj"]
+
+[node name="Pool" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -103.0
+offset_top = -195.0
+offset_right = 105.0
+offset_bottom = -5.0
+texture = ExtResource("1_oh6vj")
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -105.0
+offset_top = -210.0
+offset_right = 105.0
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -265)
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -105)

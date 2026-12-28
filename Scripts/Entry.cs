@@ -8,6 +8,7 @@ using STS2RitsuLib;
 using STS2RitsuLib.Audio;
 using STS2RitsuLib.Interop;
 using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Telemetry;
 using STS2RitsuLib.Utils.Persistence;
 
 namespace ArknightsMap.Scripts;
@@ -51,6 +52,7 @@ public class Entry
 
         FmodStudioDeferredBankRegistration.RegisterBank("res://ArknightsMap/audio/ArknightsMap.bank");
         FmodStudioDeferredBankRegistration.RegisterStudioGuidMappings("res://ArknightsMap/audio/GUIDs.txt");
+    
     }
 
     private static void InitActs()

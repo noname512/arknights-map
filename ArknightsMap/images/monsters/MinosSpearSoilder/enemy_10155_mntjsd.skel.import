@@ -1,0 +1,13 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://qb5b2v310jpu"
+valid=false
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosSpearSoilder/enemy_10155_mntjsd.skel"
+
+[params]
+
