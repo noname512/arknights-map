@@ -21,7 +21,7 @@ public class TransportPower : ModPowerTemplate
     public override PowerAssetProfile AssetProfile =>
         new(IconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png", BigIconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png");
 
-    public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player == Owner.Player)
         {
@@ -42,6 +42,14 @@ public class TransportPower : ModPowerTemplate
                 }
             }
 
+            
+        }
+    }
+
+    public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player == Owner.Player)
+        {
             //传过去
             List<Creature> participants = new();
             foreach (Creature c in Owner.CombatState!.GetTeammatesOf(Owner))
@@ -61,12 +69,10 @@ public class TransportPower : ModPowerTemplate
                 Creature? OtherOne = participants.FirstOrDefault(c => c != Owner && c.Player != null);
                 if (OtherOne != null)
                 {
-                    await PowerCmd.Apply<TransportPower>(choiceContext, OtherOne, Amount+3, OtherOne, null);
+                    await PowerCmd.Apply<TransportPower>(choiceContext, OtherOne, Amount + 3, OtherOne, null);
                     await PowerCmd.Remove(this);
                 }
             }
         }
     }
-
-
 }

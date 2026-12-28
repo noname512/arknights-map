@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://bg11177i57wis"
+path="res://.godot/imported/enemy_10156_mncrer42.skel-e7011e53a7f7700304ef1f868264e2da.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosStudent/enemy_10156_mncrer42.skel"
+dest_files=["res://.godot/imported/enemy_10156_mncrer42.skel-e7011e53a7f7700304ef1f868264e2da.spskel"]
+
+[params]
+

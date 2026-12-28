@@ -47,7 +47,7 @@ public sealed class AbandonedKing : ModRelicTemplate
         && e.HappenedLastPlayerTurn(Owner)
         );
 
-        if (lostHpLastTurn)
+        if (lostHpLastTurn && player == Owner)
         {
             await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars.Strength.BaseValue, Owner.Creature, null);
         }
