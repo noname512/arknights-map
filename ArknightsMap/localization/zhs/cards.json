@@ -54,5 +54,5 @@
   "ARKNIGHTS_MAP_CARD_SCOUT.description": "从[gold]抽牌堆[/gold]中选择一张牌放入你的[gold]手牌[/gold]。",
   "ARKNIGHTS_MAP_CARD_SCOUT.selectionScreenPrompt": "选择一张牌放入你的手牌。",
   "ARKNIGHTS_MAP_CARD_EYE_OF_THE_BLIZZARD.title": "风雪之眼",
-  "ARKNIGHTS_MAP_CARD_EYE_OF_THE_BLIZZARD.description": "回合结束时，这张牌的耗能增加{Energy:energyIcons()}。当你打出耗能不超过这张牌的牌时，对所有敌人造成[blue]{Damage}[/blue]点伤害。"
+  "ARKNIGHTS_MAP_CARD_EYE_OF_THE_BLIZZARD.description": "回合结束时，这张牌的耗能增加{Energy:energyIcons()}。\n 当你打出耗能不超过这张牌的牌时，对所有敌人造成{Damage}点伤害。"
 }

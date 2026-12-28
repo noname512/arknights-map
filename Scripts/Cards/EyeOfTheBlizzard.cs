@@ -62,8 +62,8 @@ public class EyeOfTheBlizzard : ModCardTemplate
         {
             await DamageCmd
                 .Attack(DynamicVars.Damage.BaseValue)
-                .TargetingAllOpponents(CombatState)
                 .FromCard(this, cardPlay)
+                .TargetingAllOpponents(cardPlay.Card.CombatState)
                 .Execute(choiceContext);
         }
     }
