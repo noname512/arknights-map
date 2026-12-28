@@ -11,7 +11,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace ArknightsMap.Scripts.Cards;
 
 [RegisterCard(typeof(EventCardPool))]
-public class Scount : ModCardTemplate
+public class Scout : ModCardTemplate
 {
     private const int energyCost = 0;
 
@@ -35,7 +35,7 @@ public class Scount : ModCardTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
     public override int MaxUpgradeLevel => 0;
 
-    public Scount()
+    public Scout()
         : base(energyCost, type, rarity, targetType) { }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

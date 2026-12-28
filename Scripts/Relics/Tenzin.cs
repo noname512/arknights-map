@@ -41,7 +41,7 @@ public class Tenzin : ModRelicTemplate
             {
                 Flash();
                 List<CardPileAddResult> results = new List<CardPileAddResult>();
-                CardModel card = Owner.RunState.CreateCard<Scount>(Owner);
+                CardModel card = Owner.RunState.CreateCard<Scout>(Owner);
                 CardCmd.Enchant<UseOnce>(card, 1);
                 results.Add(await CardPileCmd.Add(card, PileType.Deck));
                 CardCmd.PreviewCardPileAdd(results, 1f);

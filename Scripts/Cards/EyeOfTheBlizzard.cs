@@ -1,14 +1,18 @@
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace ArknightsMap.Scripts.Cards;
 
-//[RegisterCard(typeof(NecrobinderCardPool))]
+[RegisterCard(typeof(EventCardPool))]
 public class EyeOfTheBlizzard : ModCardTemplate
 {
     public EyeOfTheBlizzard()
@@ -50,6 +54,18 @@ public class EyeOfTheBlizzard : ModCardTemplate
             EnergyCost.AddThisCombat(DynamicVars.Energy.IntValue);
         }
         return Task.CompletedTask;
+    }
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if ((cardPlay.Card.Owner == Owner) && (cardPlay.Card.EnergyCost.GetAmountToSpend() <= EnergyCost.GetAmountToSpend()))
+        {
+            await DamageCmd
+                .Attack(DynamicVars.Damage.BaseValue)
+                .TargetingAllOpponents(CombatState)
+                .FromCard(this, cardPlay)
+                .Execute(choiceContext);
+        }
     }
 
     protected override void OnUpgrade()
