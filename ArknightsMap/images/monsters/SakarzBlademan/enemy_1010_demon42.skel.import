@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://d3c6opm4u178b"
+path="res://.godot/imported/enemy_1010_demon42.skel-407e755a30e110aec88bded6ef7fdb93.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/SakarzBlademan/enemy_1010_demon42.skel"
+dest_files=["res://.godot/imported/enemy_1010_demon42.skel-407e755a30e110aec88bded6ef7fdb93.spskel"]
+
+[params]
+

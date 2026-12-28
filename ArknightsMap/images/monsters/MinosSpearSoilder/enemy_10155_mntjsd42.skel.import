@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dfoondkrcj32i"
+path="res://.godot/imported/enemy_10155_mntjsd42.skel-f45b17cf82ba21f5c70e6dd6308b5ec8.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosSpearSoilder/enemy_10155_mntjsd42.skel"
+dest_files=["res://.godot/imported/enemy_10155_mntjsd42.skel-f45b17cf82ba21f5c70e6dd6308b5ec8.spskel"]
+
+[params]
+

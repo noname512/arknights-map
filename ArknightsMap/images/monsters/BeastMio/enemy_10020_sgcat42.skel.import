@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://duwib8386by1m"
+path="res://.godot/imported/enemy_10020_sgcat42.skel-ff229d3ebc12eb076a0e1293dc916ae4.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/BeastMio/enemy_10020_sgcat42.skel"
+dest_files=["res://.godot/imported/enemy_10020_sgcat42.skel-ff229d3ebc12eb076a0e1293dc916ae4.spskel"]
+
+[params]
+

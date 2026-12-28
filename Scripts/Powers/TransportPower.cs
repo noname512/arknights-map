@@ -17,6 +17,9 @@ public class TransportPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
+    
+    
 
     public override PowerAssetProfile AssetProfile =>
         new(IconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png", BigIconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png");
@@ -46,33 +49,21 @@ public class TransportPower : ModPowerTemplate
         }
     }
 
-    public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (player == Owner.Player)
+        if (participants.Count() == 1)
         {
-            //传过去
-            List<Creature> participants = new();
-            foreach (Creature c in Owner.CombatState!.GetTeammatesOf(Owner))
+            await PowerCmd.Apply<TransportPower>(choiceContext, Owner, 3, Owner, null);
+        }
+        else
+        {
+            Creature? OtherOne = participants.Where(c => c != Owner && c.Player != null).TakeRandom(1, Owner.Player.RunState.Rng.CombatTargets).FirstOrDefault();
+            if (OtherOne != null)
             {
-                if (c.Player != null)
-                {
-                    participants.Add(c);
-                }
-            }
-
-            if (participants.Count == 0)
-            {
-                await PowerCmd.Apply<TransportPower>(choiceContext, Owner, 3, Owner, null);
-            }
-            else
-            {
-                Creature? OtherOne = participants.FirstOrDefault(c => c != Owner && c.Player != null);
-                if (OtherOne != null)
-                {
-                    await PowerCmd.Apply<TransportPower>(choiceContext, OtherOne, Amount + 3, OtherOne, null);
-                    await PowerCmd.Remove(this);
-                }
+                await PowerCmd.Apply<TransportPower>(choiceContext, OtherOne, Amount + 3, OtherOne, null);
+                await PowerCmd.Remove(this);
             }
         }
+        
     }
 }
