@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://ba5p8vqvvutpl"
+path="res://.godot/imported/enemy_1581_mnchrs42.skel-e99aec101ac18de1f47a3c411d4cdac7.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/Ithakos/enemy_1581_mnchrs42.skel"
+dest_files=["res://.godot/imported/enemy_1581_mnchrs42.skel-e99aec101ac18de1f47a3c411d4cdac7.spskel"]
+
+[params]
+

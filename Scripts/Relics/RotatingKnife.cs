@@ -50,7 +50,7 @@ public sealed class RotatingKnife : ModRelicTemplate
         if (cardPlay.Card.Owner == Owner 
         && cardPlay.Card.Type == CardType.Attack 
         && cardPlay.Card.TargetType == TargetType.AnyEnemy
-        && Turn >= 3)
+        && Turn >= DynamicVars["Turn"].BaseValue)
         {
             if (!HasTriggered)
             {
@@ -68,6 +68,7 @@ public sealed class RotatingKnife : ModRelicTemplate
                 }
             }
             Turn = 0;
+            Status = RelicStatus.Disabled;
             InvokeDisplayAmountChanged();
         }
     }
@@ -78,9 +79,13 @@ public sealed class RotatingKnife : ModRelicTemplate
     {
         if (side == CombatSide.Player)
         {
-            if (Turn < 3)
+            if (Turn < DynamicVars["Turn"].BaseValue)
             {
                 Turn++;
+                if (Turn >= DynamicVars["Turn"].BaseValue)
+                {
+                    Status = RelicStatus.Active;
+                }
             }
             InvokeDisplayAmountChanged();
             HasTriggered = false;

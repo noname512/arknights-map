@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://cuso0rg02eadm"
+path="res://.godot/imported/enemy_1580_mnchrn42.skel-5ef6b774eb9e1e7d3923b4a882673898.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/Xanthos/enemy_1580_mnchrn42.skel"
+dest_files=["res://.godot/imported/enemy_1580_mnchrn42.skel-5ef6b774eb9e1e7d3923b4a882673898.spskel"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://cqal2oy3jk3ye"
+path="res://.godot/imported/char_485_pallas42.skel-91c94a23d7f4b85240f0a6a1f983b23b.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/Pallas/char_485_pallas42.skel"
+dest_files=["res://.godot/imported/char_485_pallas42.skel-91c94a23d7f4b85240f0a6a1f983b23b.spskel"]
+
+[params]
+
