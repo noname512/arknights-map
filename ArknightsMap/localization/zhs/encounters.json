@@ -45,6 +45,10 @@
     "ARKNIGHTS_MAP_ENCOUNTER_END_POINT_ENCOUNTER.loss": "{character}迷失在了道路的[gold]{encounter}[/gold]。",
     "ARKNIGHTS_MAP_ENCOUNTER_DUBLINN_FLAMECHASERS.title": "深池逐火卫队",
     "ARKNIGHTS_MAP_ENCOUNTER_DUBLINN_FLAMECHASERS.loss": "{character}被[gold]{encounter}[/gold]的人海淹没了。",
+    "----------雅赛努斯----------": "-----------------",
+    "ARKNIGHTS_MAP_ENCOUNTER_MINOS_TWO_STUDENTS.title": "两个祭司学徒",
+    "ARKNIGHTS_MAP_ENCOUNTER_MINOS_TWO_STUDENTS.loss": "{character}被冒失的两位学徒搞得一团糟。",
+
     "----------雪山----------": "-----------------",
     "ARKNIGHTS_MAP_ENCOUNTER_ICEFIELD_HUNTER_WEAK.title": "冰原猎人",
     "ARKNIGHTS_MAP_ENCOUNTER_ICEFIELD_HUNTER_WEAK.loss": "",

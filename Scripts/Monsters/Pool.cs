@@ -28,7 +28,10 @@ public class Pool : ModMonsterTemplate
     public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
     public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
 
-    public override async Task AfterAddedToRoom() { }
+    public override async Task AfterAddedToRoom()
+    {
+        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Creature, 0.8m*Creature.MaxHp, ValueProp.Unpowered, Creature);
+    }
 
     public override bool ShouldDie(Creature creature)
     {
@@ -53,8 +56,11 @@ public class Pool : ModMonsterTemplate
             {
                 await CreatureCmd.Heal(Creature, Water, true);
             },
-            new BuffIntent()
+            new HealIntent()
         );
+
+        water.FollowUpState = water;
+        list.Add(water);
         return new MonsterMoveStateMachine(list, water);
     }
 
@@ -65,9 +71,17 @@ public class Pool : ModMonsterTemplate
             await CreatureCmd.Damage(choiceContext, Creature, Creature.MaxHp-1, ValueProp.Unblockable, Creature);
             foreach (Creature c in participants)
             {
-                if (c.Monster is not Pool || c.Player is not null)
+                
+                if (c.Monster is not Pool)
                 {
-                    await PowerCmd.Apply<InPlayPower>(choiceContext, c, 1, Creature, null);
+                    await PowerCmd.Apply<InPlayEnemyPower>(choiceContext, c, 1, Creature, null);
+                }
+            }
+            foreach (Creature c in Creature.CombatState.GetOpponentsOf(Creature))
+            {
+                if (c.Player is not null)
+                {
+                    await PowerCmd.Apply<InPlayPlayerPower>(choiceContext, c, 1, Creature, null);
                 }
             }
         }
@@ -77,7 +91,7 @@ public class Pool : ModMonsterTemplate
     public override decimal ModifyHpLostAfterOstyLate(Creature t, decimal a, ValueProp p,
         Creature? d, CardModel? c, DamagePreviewTiming tm)
     {
-        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None) return a;
+        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None || d == Creature) return a;
         _hit = true;
         return 0m;
     }

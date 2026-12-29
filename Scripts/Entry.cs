@@ -2,10 +2,12 @@ using System.Reflection;
 using ArknightsMap.Scripts.Acts;
 using ArknightsMap.Scripts.Utils;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using STS2RitsuLib;
 using STS2RitsuLib.Audio;
+using STS2RitsuLib.Combat.CardTargeting;
 using STS2RitsuLib.Interop;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Telemetry;
@@ -120,4 +122,8 @@ public class Entry
         }
         packBuilder.Apply();
     }
+
+    public static readonly TargetType SelfOrEnemy = CustomTargetType.RegisterSingleTargetType(
+    Entry.ModId, "self_or_enemy",
+    (creature, player) => creature.IsAlive && (creature.IsEnemy || creature == player.Creature));
 }
