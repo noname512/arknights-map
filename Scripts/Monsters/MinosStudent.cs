@@ -142,25 +142,15 @@ public class MinosStudent : AbstractMinosMonster
         AnimState idleState = new AnimState("Idle", isLooping: true);
         AnimState attackState = new AnimState("Attack");
         AnimState dieState = new AnimState("Die");
-        AnimState changeState = new AnimState("Change");
-
-        AnimState idle2State = new AnimState("Idle_2", isLooping: true);
-        AnimState attack2State = new AnimState("Attack_2");
-        AnimState die2State = new AnimState("Die_2");
+        
         
         attackState.AddNextState(idleState);
-        attack2State.AddNextState(idle2State);
-        changeState.AddNextState(idle2State);
     
         CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
         creatureAnimator.AddAnyState("Attack", attackState);
         creatureAnimator.AddAnyState("Idle", idleState);
         creatureAnimator.AddAnyState("Die", dieState);
-        creatureAnimator.AddAnyState("Attack_2", attack2State);
-        creatureAnimator.AddAnyState("Idle_2", idle2State);
-        creatureAnimator.AddAnyState("Die_2", die2State);
-
-        creatureAnimator.AddAnyState("Change", changeState);
+        
 
         return creatureAnimator;
     }

@@ -16,8 +16,8 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace ArknightsMap.Scripts.Relics;
 
-//[RegisterRelic(typeof(SharedRelicPool))]
-public sealed class ExtraForce : ModRelicTemplate
+[RegisterRelic(typeof(SharedRelicPool))]
+public sealed class Polish : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 

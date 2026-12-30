@@ -70,13 +70,34 @@ public class Entry
                     packBuilder.ActEnterUniformPool(1);
                     packBuilder.ActEnterUniformPoolCandidate<Wilds>(1, ctx => true);
                 }
+                if (isDemo)
+                {
+                    if (SettingsPage.AthenaiusBinding.Read())
+                    {
+                        packBuilder.ActEnterUniformPoolCandidate<Athenaius>(1, ctx => true);
+                    }
+                }
             }
+            
             else
             {
+                List<Action<int>> validActs = [];
                 if (SettingsPage.WildsBinding.Read())
                 {
-                    packBuilder.ActEnterForce<Wilds>(1, 100, ctx => true);
+                    validActs.Add(res => packBuilder.ActEnterForce<Wilds>(1, 100, ctx => ctx.Rng.NextInt(res) == 0));
                 }
+                if (isDemo)
+                {
+                    if (SettingsPage.AthenaiusBinding.Read())
+                    {
+                        validActs.Add(res => packBuilder.ActEnterForce<Athenaius>(1, 100, ctx => ctx.Rng.NextInt(res) == 0));
+                    }
+                }
+                for (int i = 0; i < validActs.Count; i++)
+                {
+                    validActs[i](validActs.Count - i);
+                }
+
             }
         }
         // act 3
@@ -97,6 +118,7 @@ public class Entry
                 {
                     packBuilder.ActEnterUniformPoolCandidate<Laterano>(2, ctx => true);
                 }
+                
             }
             else
             {

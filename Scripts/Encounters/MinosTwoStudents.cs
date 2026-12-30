@@ -9,7 +9,7 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace Test.Scripts;
 
-[RegisterActEncounter(typeof(Laterano))]
+[RegisterActEncounter(typeof(Athenaius))]
 public class MinosTwoStudents : AbstractMinosEncounter
 {
     // 所有可能出现的怪物

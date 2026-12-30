@@ -11,7 +11,7 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace ArknightsMap.Scripts.Cards;
 
-//[RegisterCard(typeof(SilentCardPool))]
+[RegisterCard(typeof(SilentCardPool))]
 public class SurvivorPlus : ModCardTemplate
 {
     public SurvivorPlus()
@@ -31,7 +31,7 @@ public class SurvivorPlus : ModCardTemplate
     // 目标类型（AnyEnemy表示任意敌人）
     private const TargetType targetType = TargetType.Self;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(16, ValueProp.Move), new CardsVar(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(16, ValueProp.Move), new CardsVar(2)];
 
     // 卡图资源
     public override CardAssetProfile AssetProfile =>
@@ -66,6 +66,6 @@ public class SurvivorPlus : ModCardTemplate
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(4);
-        DynamicVars.Cards.UpgradeValueBy(2);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

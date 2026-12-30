@@ -1,5 +1,7 @@
+using ArknightsMap.Scripts.Cards;
 using ArknightsMap.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -21,9 +23,9 @@ public sealed class FrozenTime : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Sleep>()];
 
     public override RelicAssetProfile AssetProfile =>
         new(
@@ -39,8 +41,8 @@ public sealed class FrozenTime : ModRelicTemplate
     {
         if (player == Owner && Owner.PlayerCombatState!.TurnNumber == 1)
         {
-            await PowerCmd.Apply<ThornsPower>(choiceContext, Owner.Creature, 6, Owner.Creature, null);
-            await PowerCmd.Apply<ThornsEnhancePower>(choiceContext, Owner.Creature, 1, Owner.Creature, null);
+            CardModel c = Owner.Creature.CombatState.CreateCard<Sleep>(Owner);
+            await CardPileCmd.Add(c, PileType.Hand, CardPilePosition.Bottom);
         }
     }
 }

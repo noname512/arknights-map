@@ -1,18 +1,19 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://41nawn3ojpj8"]
 
 [ext_resource type="SpineSkeletonDataResource" path="res://ArknightsMap/images/monsters/Pallas/Pallas.tres" id="1_skeleton"]
-[ext_resource type="Script" path="res://Scripts/Monsters/AbstractArknightsVisuals.cs" id="2_visuals"]
+[ext_resource type="Script" uid="uid://dwe1rbe5v4g53" path="res://Scripts/Monsters/AbstractArknightsVisuals.cs" id="2_visuals"]
 
 [node name="Pallas" type="Node2D"]
 script = ExtResource("2_visuals")
 
 [node name="Visuals" type="SpineSprite" parent="."]
-unique_name_in_owner = true
 skeleton_data_res = ExtResource("1_skeleton")
 preview_skin = "default"
 preview_animation = "Idle"
 preview_frame = false
-scale = Vector2(-1, 1)
+preview_time = 0.0
+unique_name_in_owner = true
+scale = Vector2(-0.75, 0.75)
 
 [node name="Bounds" type="Control" parent="."]
 unique_name_in_owner = true
@@ -24,7 +25,7 @@ offset_right = 100.0
 
 [node name="IntentPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -255)
+position = Vector2(0, -400)
 
 [node name="CenterPos" type="Marker2D" parent="."]
 unique_name_in_owner = true

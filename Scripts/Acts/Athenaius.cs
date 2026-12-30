@@ -9,10 +9,11 @@ using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Unlocks;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
+using Test.Scripts;
 
 namespace ArknightsMap.Scripts.Acts;
 
-//[RegisterAct]
+[RegisterAct]
 public sealed class Athenaius : ModActTemplate
 {
     public override string[] MusicBankPaths => ["res://ArknightsMap/audio/ArknightsMap.bank", "res://ArknightsMap/audio/ArknightsMap.bank"];
@@ -52,19 +53,24 @@ public sealed class Athenaius : ModActTemplate
     public override IEnumerable<AncientEventModel> AllAncients =>
         new AncientEventModel[]
         {
+            ModelDb.AncientEvent<Orobas>(),
+            
             
         };
 
     public override IEnumerable<EncounterModel> BossDiscoveryOrder =>
         new EncounterModel[]
         {
-            
+            ModelDb.Encounter<PallasBoss>()
         };
 
     public override IEnumerable<EncounterModel> GenerateAllEncounters() =>
         new EncounterModel[]
         {
-            
+            ModelDb.Encounter<MinosSpear>(),
+            ModelDb.Encounter<MinosTwoStudents>(),
+
+            ModelDb.Encounter<PalladulisElite>()
         };
 
     protected override void ApplyActDiscoveryOrderModifications(UnlockState unlockState) { }

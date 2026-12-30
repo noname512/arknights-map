@@ -14,6 +14,7 @@ public sealed class ArknightsSettings
     public bool Act2 { get; set; } = true;
     public bool Act3 { get; set; } = true;
     public bool Wilds { get; set; } = true;
+    public bool Athenaius { get; set; } = true;
     public bool Laterano { get; set; } = true;
     public bool SnowyMountain { get; set; } = true;
 }
@@ -45,6 +46,8 @@ public static class SettingsPage
     public static readonly IModSettingsValueBinding<bool> Act2Binding = Bind("Act2");
     public static readonly IModSettingsValueBinding<bool> Act3Binding = Bind("Act3");
     public static readonly IModSettingsValueBinding<bool> WildsBinding = Bind("Wilds");
+
+    public static readonly IModSettingsValueBinding<bool> AthenaiusBinding = Bind("Athenaius");
     public static readonly IModSettingsValueBinding<bool> LateranoBinding = Bind("Laterano");
     public static readonly IModSettingsValueBinding<bool> SnowyMountainBinding = Bind("SnowyMountain");
 
@@ -82,6 +85,7 @@ public static class SettingsPage
                                 .WithTitle(T("SECTION_2")) //
                                 .AddToggle("act2origin", T("ORIGIN"), Act2Binding)
                                 .AddToggle("wilds", T("WILDS"), WildsBinding)
+                                .AddToggle("athenaius", T("ATHENAIUS"), AthenaiusBinding, null, () => Entry.isDemo)
                     );
                 // if (Entry.isDemo)
                 {
