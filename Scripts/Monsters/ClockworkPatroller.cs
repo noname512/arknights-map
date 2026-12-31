@@ -20,11 +20,12 @@ public class ClockworkPatroller : AbstractSnowyMountainMonster
     public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 50, 45);
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
-    private int Dmg1 => 8;
-    private int Dmg2 => 4;
-    private int HitCount => 3;
-    private int Dmg3 => 11;
-    private int ArtifactAmt => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 3, 2);
+    private int Dmg1 => 5;
+    private int Dmg2 => 3;
+    private int HitCount => 2;
+    private int Dmg3 => 7;
+    private int ArtifactAmt => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 2, 1);
+    private int StrengthGain => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 1, 1);
 
     public override async Task AfterAddedToRoom()
     {
@@ -76,7 +77,7 @@ public class ClockworkPatroller : AbstractSnowyMountainMonster
             {
                 for (int i = 0; i < MoveCount; i++)
                 {
-                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 2, Creature, null);
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, StrengthGain, Creature, null);
                 }
             },
             new BuffIntent()
