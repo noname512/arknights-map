@@ -34,8 +34,12 @@ public class MinosStudent : AbstractMinosMonster
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
     
-    
-
+    public int StarterMoveIdx
+{
+    get => _starterMoveIdx;
+    set { AssertMutable(); _starterMoveIdx = value; }
+}
+    private int _starterMoveIdx;
     public override async Task AfterAddedToRoom()
     {
         
@@ -74,7 +78,7 @@ public class MinosStudent : AbstractMinosMonster
                     await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), c, 1, c, null);
                 }        
             },
-            new SingleAttackIntent(Attack_2)
+            [new SingleAttackIntent(Attack_2), new DebuffIntent()]
         );
 
         MoveState heal_pool = new MoveState(
@@ -113,42 +117,40 @@ public class MinosStudent : AbstractMinosMonster
         list.Add(attack_2);
         list.Add(heal_pool);
 
-        return new MonsterMoveStateMachine(list, attack_1);
+        return new MonsterMoveStateMachine(list, (StarterMoveIdx % 3) switch { 0 => attack_1, 1 => attack_2, _ => heal_pool });
     }
 
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
+    public override async Task BeforeDeath(Creature creature)
     {
-        if (IsInPlay && dealer == Creature)
-        {
-            return 0m;
-        }
-        return base.ModifyDamageMultiplicative(target, amount, props, dealer, cardSource, cardPlay);
+        foreach (Creature c in Creature.CombatState.GetTeammatesOf(Creature))
+                {
+                    
+                    if (c.Monster is not Pool pool)
+                    {
+                        await CreatureCmd.Heal(c, heal_die, false);
+                    }
+                    else
+                    {
+                        await CreatureCmd.Heal(c, 2 * pool.Water, false);
+                    }
+                }
     }
+    
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {
         AnimState idleState = new AnimState("Idle", isLooping: true);
         AnimState attackState = new AnimState("Attack");
         AnimState dieState = new AnimState("Die");
-        AnimState changeState = new AnimState("Change");
-
-        AnimState idle2State = new AnimState("Idle_2", isLooping: true);
-        AnimState attack2State = new AnimState("Attack_2");
-        AnimState die2State = new AnimState("Die_2");
+        
         
         attackState.AddNextState(idleState);
-        attack2State.AddNextState(idle2State);
-        changeState.AddNextState(idle2State);
     
         CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
         creatureAnimator.AddAnyState("Attack", attackState);
         creatureAnimator.AddAnyState("Idle", idleState);
         creatureAnimator.AddAnyState("Die", dieState);
-        creatureAnimator.AddAnyState("Attack_2", attack2State);
-        creatureAnimator.AddAnyState("Idle_2", idle2State);
-        creatureAnimator.AddAnyState("Die_2", die2State);
-
-        creatureAnimator.AddAnyState("Change", changeState);
+        
 
         return creatureAnimator;
     }

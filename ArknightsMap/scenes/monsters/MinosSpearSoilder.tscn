@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://chs4bjoqqxugq"]
+
+[ext_resource type="Script" uid="uid://dwe1rbe5v4g53" path="res://Scripts/Monsters/AbstractArknightsVisuals.cs" id="1_shlcg"]
+[ext_resource type="SpineSkeletonDataResource" path="res://ArknightsMap/images/monsters/MinosSpearSoilder/MinosSpearman.tres" id="2_vgtux"]
+
+[node name="MinosSpearSoilder" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_shlcg")
+
+[node name="Visuals" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("2_vgtux")
+preview_skin = "default"
+preview_animation = "Idle"
+preview_frame = false
+preview_time = 0.0
+unique_name_in_owner = true
+scale = Vector2(-1, 1)
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -170.0
+offset_top = -428.0
+offset_right = 174.0
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -400)
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -110)

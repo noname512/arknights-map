@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://csvq8bqio33ye"
+path="res://.godot/imported/enemy_10160_mnlaur42.skel-0785dea5bc1bade01685f8658dd6ee8d.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/MinosSinger/enemy_10160_mnlaur42.skel"
+dest_files=["res://.godot/imported/enemy_10160_mnlaur42.skel-0785dea5bc1bade01685f8658dd6ee8d.spskel"]
+
+[params]
+

@@ -10,14 +10,15 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.RelicPools;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace ArknightsMap.Scripts.Relics;
 
-//[RegisterRelic(typeof(SharedRelicPool))]
-public sealed class ExtraForce : ModRelicTemplate
+[RegisterRelic(typeof(SharedRelicPool))]
+public sealed class Polish : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
@@ -71,10 +72,23 @@ public sealed class ExtraForce : ModRelicTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars => [_starterCardVar, _ancientCardVar];
 
     protected override void AfterCloned()
+{
+    base.AfterCloned();
+    _extraHoverTips = new List<IHoverTip>();
+
+    if (StarterCard != null)
     {
-        base.AfterCloned();
-        _extraHoverTips = new List<IHoverTip>();
+        // 读档恢复：SerializableCard 随存档回来了，但 StringVar 是内存对象，需要重建
+        UpdateHoverTips();
+        return;
     }
+
+    // 获得前：奖励/Neow 界面在 run 上下文里克隆实例时就填好卡名，
+    // 让 {StarterCard.StringValue:cond:...} 走 when 分支
+    Player? player = Owner; // 用你工程里已有的获取当前玩家方式
+    if (player != null)
+        SetupForPlayer(player);
+}
 
     public bool SetupForPlayer(Player player)
     {

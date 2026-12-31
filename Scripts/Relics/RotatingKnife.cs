@@ -63,7 +63,7 @@ public sealed class RotatingKnife : ModRelicTemplate
                 {
                     if (cr is null || !cr.IsAlive) continue;
                     CardModel crcopy = c.CreateClone();
-                    await CardCmd.AutoPlay(choiceContext, crcopy, cr, AutoPlayType.Default);
+                    await CardCmd.AutoPlay(choiceContext, crcopy, cr, AutoPlayType.None);
                     await CardPileCmd.RemoveFromCombat(crcopy);
                 }
             }
@@ -91,6 +91,9 @@ public sealed class RotatingKnife : ModRelicTemplate
             HasTriggered = false;
         }
     }
+
+    
+
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {

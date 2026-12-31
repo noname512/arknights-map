@@ -25,7 +25,7 @@ public class MinosSpearSoilder : AbstractMinosMonster
 
     private int SpearDmg => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 16, 15);
 
-    private int KnifeDmg => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 16, 15);
+    private int KnifeDmg => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
     
@@ -53,6 +53,7 @@ public class MinosSpearSoilder : AbstractMinosMonster
                 if (IsInPlay)
                 {
                     await PowerCmd.Remove<NeverMissPower>(Creature);
+                    await CreatureCmd.TriggerAnim(Creature, "Change", 0.5f);
                 }    
             },
             new SingleAttackIntent(SpearDmg)

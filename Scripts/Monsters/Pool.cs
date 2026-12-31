@@ -28,7 +28,13 @@ public class Pool : ModMonsterTemplate
     public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
     public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
 
-    public override async Task AfterAddedToRoom() { }
+    public override async Task AfterAddedToRoom()
+    {
+        
+        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Creature, 0.8m*Creature.MaxHp, ValueProp.Unpowered, Creature);
+        await PowerCmd.Apply<PoolPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+        await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+    }
 
     public override bool ShouldDie(Creature creature)
     {
@@ -53,8 +59,11 @@ public class Pool : ModMonsterTemplate
             {
                 await CreatureCmd.Heal(Creature, Water, true);
             },
-            new BuffIntent()
+            new HealIntent()
         );
+
+        water.FollowUpState = water;
+        list.Add(water);
         return new MonsterMoveStateMachine(list, water);
     }
 
@@ -65,19 +74,62 @@ public class Pool : ModMonsterTemplate
             await CreatureCmd.Damage(choiceContext, Creature, Creature.MaxHp-1, ValueProp.Unblockable, Creature);
             foreach (Creature c in participants)
             {
-                if (c.Monster is not Pool || c.Player is not null)
+                
+                if (c.Monster is not Pool)
                 {
-                    await PowerCmd.Apply<InPlayPower>(choiceContext, c, 1, Creature, null);
+                    await PowerCmd.Apply<InPlayEnemyPower>(choiceContext, c, 1, Creature, null);
+                    if (c.Monster is Pallas pallas)
+                    {
+                        if (pallas.Intent < 3)
+                        {
+                            pallas.Intent++;
+                        }
+                        else
+                        {
+                            pallas.Intent = 1;
+                        }
+                    }
+
+                    if (c.Monster is Xanthos xanthos)
+                    {
+                        await CreatureCmd.TriggerAnim(c, "Revive_Begin", 0);
+                    }
+                }
+            }
+            foreach (Creature c in Creature.CombatState.GetOpponentsOf(Creature))
+            {
+                if (c.Player is not null)
+                {
+                    await PowerCmd.Apply<InPlayPlayerPower>(choiceContext, c, 1, Creature, null);
                 }
             }
         }
     }
 
+    public override bool TryModifyPowerAmountReceived(PowerModel canonicalPower, Creature target, decimal amount, Creature? applier, out decimal modifiedAmount)
+    {
+        if (canonicalPower is DoomPower && target == Creature)
+        {
+            modifiedAmount = 0m;
+            return true;
+        }
+        return base.TryModifyPowerAmountReceived(canonicalPower, target, amount, applier, out modifiedAmount);
+    }
+
+    public override async Task AfterModifyingPowerAmountReceived(PowerModel power)
+    {
+        if (power is DoomPower && power.Target == Creature)
+        {
+            await CreatureCmd.Heal(Creature, Water, true);
+        }
+    }
+
+
     bool _hit;
     public override decimal ModifyHpLostAfterOstyLate(Creature t, decimal a, ValueProp p,
         Creature? d, CardModel? c, DamagePreviewTiming tm)
     {
-        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None) return a;
+        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None || d == Creature) return a;
         _hit = true;
         return 0m;
     }

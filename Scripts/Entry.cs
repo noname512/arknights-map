@@ -2,10 +2,12 @@ using System.Reflection;
 using ArknightsMap.Scripts.Acts;
 using ArknightsMap.Scripts.Utils;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using STS2RitsuLib;
 using STS2RitsuLib.Audio;
+using STS2RitsuLib.Combat.CardTargeting;
 using STS2RitsuLib.Interop;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Telemetry;
@@ -68,13 +70,34 @@ public class Entry
                     packBuilder.ActEnterUniformPool(1);
                     packBuilder.ActEnterUniformPoolCandidate<Wilds>(1, ctx => true);
                 }
+                if (isDemo)
+                {
+                    if (SettingsPage.AthenaiusBinding.Read())
+                    {
+                        packBuilder.ActEnterUniformPoolCandidate<Athenaius>(1, ctx => true);
+                    }
+                }
             }
+            
             else
             {
+                List<Action<int>> validActs = [];
                 if (SettingsPage.WildsBinding.Read())
                 {
-                    packBuilder.ActEnterForce<Wilds>(1, 100, ctx => true);
+                    validActs.Add(res => packBuilder.ActEnterForce<Wilds>(1, 100, ctx => ctx.Rng.NextInt(res) == 0));
                 }
+                if (isDemo)
+                {
+                    if (SettingsPage.AthenaiusBinding.Read())
+                    {
+                        validActs.Add(res => packBuilder.ActEnterForce<Athenaius>(1, 100, ctx => ctx.Rng.NextInt(res) == 0));
+                    }
+                }
+                for (int i = 0; i < validActs.Count; i++)
+                {
+                    validActs[i](validActs.Count - i);
+                }
+
             }
         }
         // act 3
@@ -95,6 +118,7 @@ public class Entry
                 {
                     packBuilder.ActEnterUniformPoolCandidate<Laterano>(2, ctx => true);
                 }
+                
             }
             else
             {
@@ -120,4 +144,8 @@ public class Entry
         }
         packBuilder.Apply();
     }
+
+    public static readonly TargetType SelfOrEnemy = CustomTargetType.RegisterSingleTargetType(
+    Entry.ModId, "self_or_enemy",
+    (creature, player) => creature.IsAlive && (creature.IsEnemy || creature == player.Creature));
 }

@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://ba6eukcjg4vlj"
+path="res://.godot/imported/enemy_10161_mnserv42.skel-9644d3a3c4314ac07a16b0f7c68d79b9.spskel"
+
+[deps]
+
+source_file="res://ArknightsMap/images/monsters/HeroicIdeal/enemy_10161_mnserv42.skel"
+dest_files=["res://.godot/imported/enemy_10161_mnserv42.skel-9644d3a3c4314ac07a16b0f7c68d79b9.spskel"]
+
+[params]
+

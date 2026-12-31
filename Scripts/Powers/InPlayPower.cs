@@ -15,7 +15,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace ArknightsMap.Scripts.Powers;
 
 [RegisterPower]
-public class InPlayPower : ModPowerTemplate
+public class InPlayPlayerPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
@@ -37,17 +37,28 @@ public class InPlayPower : ModPowerTemplate
     {
         if (player == Owner.Player)
         {
-            return 1m;
+            return amount + 1m;
         }
         return base.ModifyMaxEnergy(player, amount);
     }
+}
 
-    public override Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
+[RegisterPower]
+public class InPlayEnemyPower : ModPowerTemplate
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Single;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+
+    // 自定义图标路径。1:1即可。原版游戏大图256x256，小图64x64。
+    public override PowerAssetProfile AssetProfile =>
+        new(IconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png", BigIconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png");
+
+    public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        return base.AfterPlayerTurnStartLate(choiceContext, player);
+        if (side == CombatSide.Enemy)
+        {
+            await PowerCmd.Decrement(this);
+        }
     }
-
-
-
-    
 }

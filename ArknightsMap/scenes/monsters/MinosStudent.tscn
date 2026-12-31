@@ -1,18 +1,19 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://cc3tgq5ntpvr1"]
 
 [ext_resource type="SpineSkeletonDataResource" path="res://ArknightsMap/images/monsters/MinosStudent/MinosStudent.tres" id="1_skeleton"]
-[ext_resource type="Script" path="res://Scripts/Monsters/AbstractArknightsVisuals.cs" id="2_visuals"]
+[ext_resource type="Script" uid="uid://dwe1rbe5v4g53" path="res://Scripts/Monsters/AbstractArknightsVisuals.cs" id="2_visuals"]
 
 [node name="MinosStudent" type="Node2D"]
 script = ExtResource("2_visuals")
 
 [node name="Visuals" type="SpineSprite" parent="."]
-unique_name_in_owner = true
 skeleton_data_res = ExtResource("1_skeleton")
 preview_skin = "default"
 preview_animation = "Idle"
 preview_frame = false
-scale = Vector2(-1, 1)
+preview_time = 0.0
+unique_name_in_owner = true
+scale = Vector2(-0.5, 0.5)
 
 [node name="Bounds" type="Control" parent="."]
 unique_name_in_owner = true
@@ -24,7 +25,7 @@ offset_right = 100.0
 
 [node name="IntentPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -255)
+position = Vector2(0, -200)
 
 [node name="CenterPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
