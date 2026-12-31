@@ -42,11 +42,12 @@ public class Titi : ModAncientEventTemplate
     public IEnumerable<EventOption> Pool1 =>
         [
             CreateModRelicOption<FrozenTime>(),
+            
         ];
 
     public IEnumerable<EventOption> Pool2 =>
         [
-            CreateModRelicOption<RotateAndRotate>(),
+            CreateModRelicOption<MuseumRelic>(),
         ];
 
     public IEnumerable<EventOption> Pool3 =>
