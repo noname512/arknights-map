@@ -75,7 +75,7 @@ public class Ratatos : ModAncientEventTemplate
             Pool3.Add(CreateModRelicOption<TradeMembershipCard>()); // 贸易会员卡
         }
         return [Rng.NextItem(Pool1)!, Rng.NextItem(Pool2)!, Rng.NextItem(Pool3)!, // 防折叠
-            CreateModRelicOption<CooperationAgreement>() // For Test
+            //CreateModRelicOption<CooperationAgreement>()  For Test
         ];
     }
 
