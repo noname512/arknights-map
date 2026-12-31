@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using ArknightsMap.Scripts.Acts;
 using ArknightsMap.Scripts.Relics;
 using Godot;
@@ -14,11 +17,10 @@ namespace ArknightsMap.Scripts.Ancients;
 [RegisterSharedAncient]
 public class Titi : ModAncientEventTemplate
 {
-    // 选项按钮颜色
-    public override Color ButtonColor => new(0.65f, 0.29f, 0.22f, 0.5f);
+    public override Color ButtonColor => new(0.624f, 0.58f, 0.5f, 0.5f);
 
     // 对话框颜色
-    public override Color DialogueColor => new(0.81f, 0.36f, 0.27f);
+    public override Color DialogueColor => new(0.78f, 0.72f, 0.62f);
 
     // 自定义场景的路径
     public override EventAssetProfile AssetProfile => new(BackgroundScenePath: $"res://ArknightsMap/scenes/ancients/{GetType().Name}.tscn");
@@ -31,50 +33,62 @@ public class Titi : ModAncientEventTemplate
             RunHistoryIconPath: $"res://ArknightsMap/images/ancients/{GetType().Name}/avatar.png",
             RunHistoryIconOutlinePath: $"res://ArknightsMap/images/ancients/{GetType().Name}/avatar.png"
         );
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Beer", 0)];
-    public override void CalculateVars()
-    {
-        var store = RitsuLibFramework.GetDataStore(Entry.ModId);
-        DynamicVars["Beer"].BaseValue = store.Get<WheatBeerCounter>("wheatbeercounter").Value;
-    }
 
+    public IEnumerable<EventOption> Pool1 => [
+        CreateModRelicOption<FrozenTime>()
+    ];
 
-    public IEnumerable<EventOption> Pool1 =>
-        [
-            CreateModRelicOption<FrozenTime>(),
-            
-        ];
+    public IEnumerable<EventOption> Pool2 => [
+        CreateModRelicOption<MuseumRelic>()
+    ];
 
-    public IEnumerable<EventOption> Pool2 =>
-        [
-            CreateModRelicOption<MuseumRelic>(),
-        ];
+    // Pool3：用构建器代替固定选项。
+    // 普通遗物一行搞定；需要 SetupForPlayer 的传方法组。
+    private IReadOnlyList<Func<EventOption?>> Pool3Builders =>
+    [
+        //() => CreateModRelicOption<RelicA>(),   // TODO: 换成你的遗物
+        //() => CreateModRelicOption<RelicB>(),   // TODO: 换成你的遗物
+        CreatePolishOption,                     // 已有构建逻辑的直接引用方法
+    ];
 
-    public IEnumerable<EventOption> Pool3 =>
-        [
-            CreateModRelicOption<Polish>(),
-        ];
-    // 所有可能的选项
-    public override IEnumerable<EventOption> AllPossibleOptions => [.. Pool1, .. Pool2.Where(option => option is not null).Cast<EventOption>(), .. Pool3];
+    public override IEnumerable<EventOption> AllPossibleOptions =>
+    [
+        .. Pool1,
+        .. Pool2,
+        .. Pool3Builders.Select(b => b()).OfType<EventOption>(),
+    ];
 
-    
-    // 生成选项
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
-        var availablePool2 = Pool2.Where(option => option is not null).Cast<EventOption>().ToArray();
-        return [Rng.NextItem(Pool1)!, Rng.NextItem(availablePool2)!, Rng.NextItem(Pool3)!];
+        // 执行所有构建器，OfType 顺便过滤掉 SetupForPlayer 失败的 null
+        var pool3Valid = Pool3Builders
+            .Select(b => b())
+            .OfType<EventOption>()
+            .ToArray();
+
+        // 洗牌后随机取 2 个（想全展示就直接展开 pool3Valid）
+        for (int i = pool3Valid.Length - 1; i > 0; i--)
+        {
+            int j = Rng.NextInt(i + 1);
+            (pool3Valid[i], pool3Valid[j]) = (pool3Valid[j], pool3Valid[i]);
+        }
+
+        return
+        [
+            Rng.NextItem(Pool1)!,
+            Rng.NextItem(Pool2)!,
+            .. pool3Valid.Take(2),
+        ];
     }
 
-    private EventOption? CreateExtraForceOption()
-{
-    var relic = ModelDb.Relic<Polish>().ToMutable();
-    if (Owner != null && relic is Polish polish && !polish.SetupForPlayer(Owner))
-        return null;
-    return CreateModRelicOption(relic);
-}
-
-    public override bool IsValidForAct(ActModel act)
+    private EventOption? CreatePolishOption()
     {
-        return act is Athenaius;
+        var relic = ModelDb.Relic<Polish>().ToMutable();
+        if (Owner != null && relic is Polish polish && !polish.SetupForPlayer(Owner))
+            return null;
+
+        return CreateModRelicOption(relic);
     }
+
+    public override bool IsValidForAct(ActModel act) => act is Athenaius;
 }

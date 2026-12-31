@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.HoverTips;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Merchant;
 
 namespace ArknightsMap.Scripts.Relics;
 
@@ -25,6 +27,16 @@ public sealed class MuseumRelic : ModRelicTemplate
         );
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [];
+
+    public override decimal ModifyMerchantPrice(Player player, MerchantEntry entry, decimal cost)
+    {
+        if (entry is MerchantRelicEntry relicEntry && player == Owner)
+        {
+            return cost * 0.5m;
+        }
+        return base.ModifyMerchantPrice(player, entry, cost);
+    }
+
 
 
 }

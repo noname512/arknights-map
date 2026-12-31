@@ -33,6 +33,7 @@ public class Pool : ModMonsterTemplate
         
         await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Creature, 0.8m*Creature.MaxHp, ValueProp.Unpowered, Creature);
         await PowerCmd.Apply<PoolPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+        await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
     }
 
     public override bool ShouldDie(Creature creature)

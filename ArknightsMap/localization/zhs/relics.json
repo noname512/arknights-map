@@ -145,7 +145,7 @@
     "ARKNIGHTS_MAP_RELIC_POLISH.eventDescription": "将{StarterCard.StringValue:cond:[gold]{StarterCard}[/gold][gold]变化[/gold]为[gold]{AncientCard}[/gold]|一张初始卡牌[gold]变化[/gold]为先古版本}。",
     "ARKNIGHTS_MAP_RELIC_POLISH.flavor": "",
     "ARKNIGHTS_MAP_RELIC_MUSEUM_RELIC.title": "馆藏赞助",
-    "ARKNIGHTS_MAP_RELIC_MUSEUM_RELIC.description": "商人处的所有[gold]药水[/gold]商品替换为[gold]遗物[/gold]。",
+    "ARKNIGHTS_MAP_RELIC_MUSEUM_RELIC.description": "商人处的所有[gold]药水[/gold]商品替换为[gold]遗物[/gold]。遗物的售价降低50%。",
     "ARKNIGHTS_MAP_RELIC_MUSEUM_RELIC.flavor": "",
 
     "-----Pramanix-----": "初雪遗物",
