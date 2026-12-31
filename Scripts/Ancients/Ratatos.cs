@@ -1,6 +1,7 @@
 using ArknightsMap.Scripts.Acts;
 using ArknightsMap.Scripts.Relics;
 using Godot;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
@@ -36,11 +37,9 @@ public class Ratatos : ModAncientEventTemplate
             CreateModRelicOption<LongTermContract>(), // 长期契约
             CreateModRelicOption<ByKjeragandrRatatos>(), // 耶拉冈德在上·菈塔托丝
         ];
-    private IEnumerable<EventOption> Pool2 =>
+    private IEnumerable<EventOption> Pool2Normal =>
         [
             CreateModRelicOption<BurningHouse>(), // 燃烧屋
-            CreateModRelicOption<CooperationAgreement>(), // 合作协议
-            CreateModRelicOption<Reinforcement>(), // 外援
             CreateModRelicOption<LoanSharking>(), // 高利贷
         ];
     private IEnumerable<EventOption> Pool3Normal =>
@@ -50,7 +49,13 @@ public class Ratatos : ModAncientEventTemplate
 
     // 所有可能的选项
     public override IEnumerable<EventOption> AllPossibleOptions =>
-        [.. Pool1Single, .. Pool2, .. Pool3Normal, CreateModRelicOption<TriClanCouncil>(), CreateModRelicOption<SnowyRealmShop>(), CreateModRelicOption<TradeMembershipCard>()];
+        [.. Pool1Single, .. Pool2Normal, .. Pool3Normal, 
+            CreateModRelicOption<TriClanCouncil>(), 
+            CreateModRelicOption<SnowyRealmShop>(), 
+            CreateModRelicOption<TradeMembershipCard>(),
+            CreateModRelicOption<CooperationAgreement>(),
+            CreateModRelicOption<Reinforcement>()
+        ];
 
     // 生成选项
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
@@ -60,13 +65,18 @@ public class Ratatos : ModAncientEventTemplate
         {
             Pool1.Add(CreateModRelicOption<TriClanCouncil>());      // 三族议会
         }
+        List<EventOption> Pool2 = Pool2Normal.ToList();
         List<EventOption> Pool3 = Pool3Normal.ToList();
         if (Owner!.RunState.GameMode != GameMode.Blitz)
         {
+            Pool2.Add(CreateModRelicOption<CooperationAgreement>()); // 合作协议
+            Pool2.Add(CreateModRelicOption<Reinforcement>()); // 外援
             Pool3.Add(CreateModRelicOption<SnowyRealmShop>());      // 雪境专卖店
             Pool3.Add(CreateModRelicOption<TradeMembershipCard>()); // 贸易会员卡
         }
-        return [Rng.NextItem(Pool1)!, Rng.NextItem(Pool2)!, Rng.NextItem(Pool3)!];
+        return [Rng.NextItem(Pool1)!, Rng.NextItem(Pool2)!, Rng.NextItem(Pool3)!, // 防折叠
+            CreateModRelicOption<CooperationAgreement>() // For Test
+        ];
     }
 
     public override bool IsValidForAct(ActModel act)

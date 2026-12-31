@@ -33,7 +33,7 @@ public class CallForAssistance : ModCardTemplate
         // BannerTexturePath: "" // 横幅（不同类型）
         );
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(50), new DamageVar(20, ValueProp.Move), new PowerVar<WeakPower>(4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(25), new DamageVar(20, ValueProp.Move), new PowerVar<WeakPower>(4)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
