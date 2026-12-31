@@ -32,7 +32,7 @@ public class Kd4 : ModRelicTemplate
         CardModel? cardSource
     )
     {
-        if (target == Owner.Creature && dealer != null && (props.IsPoweredAttack() || cardSource is Omnislice))
+        if (target == Owner.Creature && dealer != null && dealer.IsAlive && (props.IsPoweredAttack() || cardSource is Omnislice))
         {
             Flash();
             await CreatureCmd.Damage(choiceContext, dealer, amount * 2, ValueProp.Unpowered | ValueProp.SkipHurtAnim, Owner.Creature, null, null);
