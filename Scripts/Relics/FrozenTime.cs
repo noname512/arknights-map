@@ -41,7 +41,7 @@ public sealed class FrozenTime : ModRelicTemplate
     {
         if (player == Owner && Owner.PlayerCombatState!.TurnNumber == 1)
         {
-            CardModel c = Owner.Creature.CombatState.CreateCard<Sleep>(Owner);
+            CardModel c = Owner.Creature.CombatState!.CreateCard<Sleep>(Owner);
             await CardPileCmd.Add(c, PileType.Hand, CardPilePosition.Bottom);
         }
     }

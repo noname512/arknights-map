@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -57,15 +58,16 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
         MoveState[] attacks = new MoveState[4];
         for (int i = 0; i < 4; i++)
         {
+            int index = i;
             attacks[i] = new MoveState(
                 "ATTACK" + i,
                 async targets =>
                 {
                     await CreatureCmd.TriggerAnim(Creature, "Attack", 0f);
                     await Cmd.Wait(0.87f);
-                    await ActualDamage(i);
+                    await ActualDamage(index);
                 },
-                HitCnt[i] == 1 ? new SingleAttackIntent(AtkDmg[i]) : new MultiAttackIntent(AtkDmg[i], HitCnt[i])
+                HitCnt[index] == 1 ? new SingleAttackIntent(AtkDmg[i]) : new MultiAttackIntent(AtkDmg[i], HitCnt[i])
             );
             list.Add(attacks[i]);
         }
@@ -79,13 +81,13 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
         MoveState[] attackBlinks = new MoveState[4];
         for (int i = 0; i < 4; i++)
         {
-            attacks[i] = new MoveState(
+            attackBlinks[i] = new MoveState(
                 "ATTACK" + i + "BLINK",
                 Blink,
                 HitCnt[i] == 1 ? new SingleAttackIntent(AtkDmg[i]) : new MultiAttackIntent(AtkDmg[i], HitCnt[i]),
                 new MoveIntent()
             );
-            list.Add(attacks[i]);
+            list.Add(attackBlinks[i]);
         }
 
         MoveState walk = new MoveState(
@@ -98,9 +100,13 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
             new MoveIntent()
         );
 
-        ConditionalBranchState forceBlinkCond = new ConditionalBranchState("COND1");
-        list.Add(forceBlinkCond);
-        forceBlinkCond.AddState(blink, () => CreaturePositions.PositionOfCreature(Creature) is 1 or 9);
+        ConditionalBranchState forceCond = new ConditionalBranchState("COND1");
+        list.Add(forceCond);
+        forceCond.AddState(
+            walk,
+            () => Math.Abs(CreaturePositions.PositionOfCreature(Creature) - CreaturePositions.PositionOfCreature(CombatState.PlayerCreatures.First())) is not 1
+        );
+        forceCond.AddState(blink, () => CreaturePositions.PositionOfCreature(Creature) is 1 or 9);
         list.Add(blink);
 
         ConditionalBranchState noBlinkBranch = new ConditionalBranchState("COND2");
@@ -108,7 +114,7 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
         noBlinkBranch.AddState(attacks[1], () => CreaturePositions.PositionOfCreature(Creature) is 4 or 6);
         noBlinkBranch.AddState(attacks[2], () => CreaturePositions.PositionOfCreature(Creature) is 3 or 7);
         noBlinkBranch.AddState(attacks[3], () => CreaturePositions.PositionOfCreature(Creature) is 2 or 8);
-        forceBlinkCond.AddState(noBlinkBranch, () => CreaturePositions.PositionOfCreature(Creature) + facing * 2 is 0 or 1 or 9 or 10);
+        forceCond.AddState(noBlinkBranch, () => CreaturePositions.PositionOfCreature(Creature) + facing * 2 is 0 or 1 or 9 or 10);
         RandomBranchState randomBranchState = new RandomBranchState("RAND");
         list.Add(randomBranchState);
         randomBranchState.AddBranch(noBlinkBranch, MoveRepeatType.CanRepeatForever);
@@ -116,24 +122,24 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
         if (AscensionHelper.IsDread())
         {
             ConditionalBranchState blinkBranch = new ConditionalBranchState("COND3");
-            noBlinkBranch.AddState(attackBlinks[0], () => CreaturePositions.PositionOfCreature(Creature) == 5);
-            noBlinkBranch.AddState(attackBlinks[1], () => CreaturePositions.PositionOfCreature(Creature) is 4 or 6);
-            noBlinkBranch.AddState(attackBlinks[2], () => CreaturePositions.PositionOfCreature(Creature) is 3 or 7);
-            noBlinkBranch.AddState(attackBlinks[3], () => CreaturePositions.PositionOfCreature(Creature) is 2 or 8);
+            blinkBranch.AddState(attackBlinks[0], () => CreaturePositions.PositionOfCreature(Creature) == 5);
+            blinkBranch.AddState(attackBlinks[1], () => CreaturePositions.PositionOfCreature(Creature) is 4 or 6);
+            blinkBranch.AddState(attackBlinks[2], () => CreaturePositions.PositionOfCreature(Creature) is 3 or 7);
+            blinkBranch.AddState(attackBlinks[3], () => CreaturePositions.PositionOfCreature(Creature) is 2 or 8);
             randomBranchState.AddBranch(blinkBranch, MoveRepeatType.CanRepeatForever);
             list.Add(blinkBranch);
         }
-        forceBlinkCond.AddState(randomBranchState, () => true);
+        forceCond.AddState(randomBranchState, () => true);
 
         list.Add(walk);
 
-        walk.FollowUpState = forceBlinkCond;
+        walk.FollowUpState = forceCond;
         for (int i = 0; i < 4; i++)
         {
-            attacks[i].FollowUpState = forceBlinkCond;
-            attackBlinks[i].FollowUpState = forceBlinkCond;
+            attacks[i].FollowUpState = forceCond;
+            attackBlinks[i].FollowUpState = forceCond;
         }
-        blink.FollowUpState = forceBlinkCond;
+        blink.FollowUpState = forceCond;
 
         return new MonsterMoveStateMachine(list, walk);
     }
@@ -164,7 +170,7 @@ public class BardSeamusWilliams : AbstractSnowyMountainMonster
         }
         if (!AscensionHelper.IsDread())
         {
-            await PowerCmd.Apply<WeaknessPower>(new ThrowingPlayerChoiceContext(), targets, 2, Creature, null);
+            await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), targets, 2, Creature, null);
         }
         CreaturePositions.MoveTo(Creature, CurPos + facing * 2);
         await CreatureCmd.TriggerAnim(Creature, "Skill_End", 0f);

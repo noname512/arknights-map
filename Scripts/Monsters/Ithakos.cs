@@ -8,11 +8,9 @@ using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
-using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -24,8 +22,9 @@ public class Ithakos : AbstractMinosMonster
     public override int MinInitialHp => 300;
     public override int MaxInitialHp => MinInitialHp;
     private int Damage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
-    
+
     public int Intent = 0;
+
     // 怪物场景
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
 
@@ -56,7 +55,7 @@ public class Ithakos : AbstractMinosMonster
                 if (Creature.HasPower<ContemptPower>())
                 {
                     await PowerCmd.Remove(Creature.GetPower<ContemptPower>());
-                }                
+                }
             },
             new MultiAttackIntent(Damage, 3)
         );
@@ -64,37 +63,33 @@ public class Ithakos : AbstractMinosMonster
             "BLOCK",
             async targets =>
             {
-                foreach (Creature target in CombatState.GetTeammatesOf(Creature))
-                {
-                    
-                }
+                foreach (Creature target in CombatState.GetTeammatesOf(Creature)) { }
             },
             new DefendIntent(),
             new BuffIntent()
         );
 
-
         MoveState debuff = new MoveState(
             "DEBUFF",
-            async targets =>{
+            async targets =>
+            {
                 await CreatureCmd.TriggerAnim(Creature, "Skill_3_Begin", 0);
-                
+
                 foreach (Creature target in targets)
                 {
                     await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, 1m, Creature, null);
                     await PowerCmd.Apply<FrailPower>(new ThrowingPlayerChoiceContext(), target, 1m, Creature, null);
                     await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), target, 1m, Creature, null);
-                }   
+                }
             },
             new DebuffIntent()
         );
 
         MoveState summon = new MoveState(
             "SUMMON",
-            async targets =>{
+            async targets =>
+            {
                 await CreatureCmd.TriggerAnim(Creature, "Revive_End", 0);
-                
-                
             },
             new DebuffIntent()
         );
@@ -102,7 +97,6 @@ public class Ithakos : AbstractMinosMonster
         attack.FollowUpState = block;
         block.FollowUpState = debuff;
         debuff.FollowUpState = attack;
-
 
         list.Add(attack);
         list.Add(block);
@@ -113,17 +107,16 @@ public class Ithakos : AbstractMinosMonster
 
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (side == CombatSide.Player 
-        && Creature.CombatState.GetOpponentsOf(Creature)
-        .Any(c => c.Player != null && c.GetPower<SurroundedPower>().Facing == SurroundedPower.Direction.Left))
+        if (
+            side == CombatSide.Player
+            && Creature
+                .CombatState!.GetOpponentsOf(Creature)
+                .Any(c => c.Player != null && c.GetPower<SurroundedPower>()!.Facing == SurroundedPower.Direction.Left)
+        )
         {
             await PowerCmd.Apply<ContemptPower>(new ThrowingPlayerChoiceContext(), CombatState.GetOpponentsOf(Creature), 3m, Creature, null);
         }
     }
-
-    
-
-    
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {
@@ -135,7 +128,6 @@ public class Ithakos : AbstractMinosMonster
         AnimState revivebeginState = new AnimState("Revive_Begin");
         AnimState reviveloopState = new AnimState("Revive_Loop", isLooping: true);
         AnimState reviveendState = new AnimState("Revive_End");
-        
 
         AnimState dieState = new AnimState("Die");
         AnimState startState = new AnimState("Start");

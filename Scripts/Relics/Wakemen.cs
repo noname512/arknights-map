@@ -15,12 +15,12 @@ using STS2RitsuLib.Scaffolding.Content;
 [RegisterRelic(typeof(SharedRelicPool))]
 public class Wakemen : ModRelicTemplate
 {
-
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
-    
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(WakeKeyword.Keyword), HoverTipFactory.FromPower<PlatingPower>()];
+
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        [HoverTipFactory.FromKeyword(WakeKeyword.Keyword), HoverTipFactory.FromPower<PlatingPower>()];
 
     public override RelicAssetProfile AssetProfile =>
         new(
@@ -31,7 +31,7 @@ public class Wakemen : ModRelicTemplate
             // 大图标（原版256x256）
             BigIconPath: $"res://ArknightsMap/images/relics/{GetType().Name}.png"
         );
-    
+
     public void AddPlate(int amount)
     {
         Plate += amount;
@@ -46,22 +46,21 @@ public class Wakemen : ModRelicTemplate
         options.Add(new WakeRestSiteOption(player));
         return true;
     }
-    
+
     public override bool ShowCounter => true;
 
     [SavedProperty]
-    public int Plate { get; set; } 
+    public int Plate { get; set; }
 
     public override int DisplayAmount => Plate;
 
     public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player == Owner && Plate > 0 && Owner.PlayerCombatState.TurnNumber == 1)
+        if (player == Owner && Plate > 0 && Owner.PlayerCombatState!.TurnNumber == 1)
         {
             await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, Plate, Owner.Creature, null);
         }
     }
-
 
     // 选完火堆选项后是否禁用剩余选项；返回 false 表示还能继续选别的
     public override bool ShouldDisableRemainingRestSiteOptions(Player player)

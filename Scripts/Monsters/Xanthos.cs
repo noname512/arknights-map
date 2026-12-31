@@ -24,8 +24,9 @@ public class Xanthos : AbstractMinosMonster
     public override int MinInitialHp => 300;
     public override int MaxInitialHp => MinInitialHp;
     private int Damage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
-    
+
     public int Phase = 1;
+
     // 怪物场景
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
 
@@ -39,6 +40,7 @@ public class Xanthos : AbstractMinosMonster
     private int Summon => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 200, 150);
 
     private bool ShouldSummon => (IsInPlay || Creature.CurrentHp <= Summon) && Phase == 1;
+
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         List<MonsterState> list = new List<MonsterState>();
@@ -59,7 +61,7 @@ public class Xanthos : AbstractMinosMonster
                 if (Creature.HasPower<ContemptPower>())
                 {
                     await PowerCmd.Remove(Creature.GetPower<ContemptPower>());
-                }                
+                }
             },
             new MultiAttackIntent(Damage, 3)
         );
@@ -82,28 +84,29 @@ public class Xanthos : AbstractMinosMonster
             new BuffIntent()
         );
 
-
         MoveState debuff = new MoveState(
             "DEBUFF",
-            async targets =>{
+            async targets =>
+            {
                 await CreatureCmd.TriggerAnim(Creature, "Skill_3_Begin", 0);
-                
+
                 foreach (Creature target in targets)
                 {
                     await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, 1m, Creature, null);
                     await PowerCmd.Apply<FrailPower>(new ThrowingPlayerChoiceContext(), target, 1m, Creature, null);
                     await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), target, 1m, Creature, null);
-                }   
+                }
             },
             new DebuffIntent()
         );
 
         MoveState summon = new MoveState(
             "SUMMON",
-            async targets =>{
+            async targets =>
+            {
                 await CreatureCmd.TriggerAnim(Creature, "Revive_End", 0);
                 await CreatureCmd.Add<Ithakos>(CombatState, "second_left");
-                Phase = 2;                
+                Phase = 2;
             },
             new BuffIntent()
         );
@@ -114,20 +117,22 @@ public class Xanthos : AbstractMinosMonster
 
         summon.FollowUpState = attack;
 
-
         list.Add(attack);
         list.Add(block);
         list.Add(debuff);
         list.Add(summon);
-        
+
         return new MonsterMoveStateMachine(list, attack);
     }
 
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (side == CombatSide.Player 
-        && Creature.CombatState.GetOpponentsOf(Creature)
-        .Any(c => c.Player != null && c.GetPower<SurroundedPower>().Facing == SurroundedPower.Direction.Left))
+        if (
+            side == CombatSide.Player
+            && Creature
+                .CombatState!.GetOpponentsOf(Creature)
+                .Any(c => c.Player != null && c.GetPower<SurroundedPower>()!.Facing == SurroundedPower.Direction.Left)
+        )
         {
             await PowerCmd.Apply<ContemptPower>(new ThrowingPlayerChoiceContext(), CombatState.GetOpponentsOf(Creature), 3m, Creature, null);
         }
@@ -140,7 +145,14 @@ public class Xanthos : AbstractMinosMonster
         }
     }
 
-    public override async Task AfterDamageReceivedLate(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override async Task AfterDamageReceivedLate(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        DamageResult result,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource
+    )
     {
         if (target == Creature && Creature.CurrentHp <= Summon && Phase == 1)
         {
@@ -149,12 +161,6 @@ public class Xanthos : AbstractMinosMonster
             Phase = 2;
         }
     }
-
-    
-
-    
-
-    
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {
@@ -166,7 +172,6 @@ public class Xanthos : AbstractMinosMonster
         AnimState revivebeginState = new AnimState("Revive_Begin");
         AnimState reviveloopState = new AnimState("Revive_Loop", isLooping: true);
         AnimState reviveendState = new AnimState("Revive_End");
-        
 
         AnimState dieState = new AnimState("Die");
         AnimState startState = new AnimState("Start");

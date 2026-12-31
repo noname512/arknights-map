@@ -1,18 +1,13 @@
-using ArknightsMap.Scripts.Powers;
-using ArknightsMap.Scripts.Utils;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
-using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -33,38 +28,40 @@ public class MinosSinger : AbstractMinosMonster
     private int vigor => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 3, 2);
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
-    
+
     public int StarterMoveIdx
-{
-    get => _starterMoveIdx;
-    set { AssertMutable(); _starterMoveIdx = value; }
-}
-    private int _starterMoveIdx;
-    public override async Task AfterAddedToRoom()
     {
-        
+        get => _starterMoveIdx;
+        set
+        {
+            AssertMutable();
+            _starterMoveIdx = value;
+        }
     }
+    private int _starterMoveIdx;
+
+    public override async Task AfterAddedToRoom() { }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         List<MonsterState> list = new List<MonsterState>();
         MoveState attack_1 = new MoveState(
             "ATTACK_1",
-           async targets =>
+            async targets =>
             {
                 await DamageCmd
                     .Attack(Attack_1)
                     .FromMonster(this)
                     .WithAttackerAnim("Attack", 0.5f)
                     .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}")
-                    .Execute(null);    
+                    .Execute(null);
             },
             new SingleAttackIntent(Attack_1)
         );
 
         MoveState attack_2 = new MoveState(
             "ATTACK_2",
-           async targets =>
+            async targets =>
             {
                 await DamageCmd
                     .Attack(Attack_2)
@@ -76,14 +73,14 @@ public class MinosSinger : AbstractMinosMonster
                 foreach (Creature c in targets)
                 {
                     await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), c, 1, c, null);
-                }        
+                }
             },
             [new SingleAttackIntent(Attack_2), new DebuffIntent()]
         );
 
         MoveState heal_pool = new MoveState(
             "HEAL_POOL",
-           async targets =>
+            async targets =>
             {
                 if (Creature?.CombatState is not { } combatState)
                 {
@@ -92,7 +89,6 @@ public class MinosSinger : AbstractMinosMonster
 
                 foreach (Creature c in combatState.GetTeammatesOf(Creature))
                 {
-                    
                     if (c.Monster is not Pool pool)
                     {
                         await CreatureCmd.Heal(c, heal, false);
@@ -107,8 +103,6 @@ public class MinosSinger : AbstractMinosMonster
             [new HealIntent(), new BuffIntent()]
         );
 
-        
-
         attack_1.FollowUpState = attack_2;
         attack_2.FollowUpState = heal_pool;
         heal_pool.FollowUpState = attack_1;
@@ -117,25 +111,31 @@ public class MinosSinger : AbstractMinosMonster
         list.Add(attack_2);
         list.Add(heal_pool);
 
-        return new MonsterMoveStateMachine(list, (StarterMoveIdx % 3) switch { 0 => attack_1, 1 => attack_2, _ => heal_pool });
+        return new MonsterMoveStateMachine(
+            list,
+            (StarterMoveIdx % 3) switch
+            {
+                0 => attack_1,
+                1 => attack_2,
+                _ => heal_pool,
+            }
+        );
     }
 
     public override async Task BeforeDeath(Creature creature)
     {
-        foreach (Creature c in Creature.CombatState.GetTeammatesOf(Creature))
-                {
-                    
-                    if (c.Monster is not Pool pool)
-                    {
-                        await CreatureCmd.Heal(c, heal_die, false);
-                    }
-                    else
-                    {
-                        await CreatureCmd.Heal(c, 2 * pool.Water, false);
-                    }
-                }
+        foreach (Creature c in Creature.CombatState!.GetTeammatesOf(Creature))
+        {
+            if (c.Monster is not Pool pool)
+            {
+                await CreatureCmd.Heal(c, heal_die, false);
+            }
+            else
+            {
+                await CreatureCmd.Heal(c, 2 * pool.Water, false);
+            }
+        }
     }
-    
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {
@@ -147,11 +147,11 @@ public class MinosSinger : AbstractMinosMonster
         AnimState idle2State = new AnimState("Idle_2", isLooping: true);
         AnimState attack2State = new AnimState("Attack_2");
         AnimState die2State = new AnimState("Die_2");
-        
+
         attackState.AddNextState(idleState);
         attack2State.AddNextState(idle2State);
         changeState.AddNextState(idle2State);
-    
+
         CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
         creatureAnimator.AddAnyState("Attack", attackState);
         creatureAnimator.AddAnyState("Idle", idleState);
@@ -164,6 +164,4 @@ public class MinosSinger : AbstractMinosMonster
 
         return creatureAnimator;
     }
-
-    
 }
