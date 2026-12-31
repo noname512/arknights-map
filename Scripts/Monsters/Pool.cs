@@ -89,6 +89,11 @@ public class Pool : ModMonsterTemplate
                             pallas.Intent = 1;
                         }
                     }
+
+                    if (c.Monster is Xanthos xanthos)
+                    {
+                        await CreatureCmd.TriggerAnim(c, "Revive_Begin", 0);
+                    }
                 }
             }
             foreach (Creature c in Creature.CombatState.GetOpponentsOf(Creature))

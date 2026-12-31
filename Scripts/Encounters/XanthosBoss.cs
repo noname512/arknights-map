@@ -36,9 +36,8 @@ public class XanthosBoss : AbstractLateranoEncounter
     // 不要忘了这里的model需要调用ToMutable()，表示不是标准值而是战斗中的可变数据
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() =>
         [
-            (ModelDb.Monster<OpForGun>().ToMutable(), "boss_right"), 
-            (ModelDb.Monster<OpCar>().ToMutable(), "second_left"),
-            (ModelDb.Monster<OpCar>().ToMutable(), "second_right"),
+            (ModelDb.Monster<Xanthos>().ToMutable(), "second_right"), 
+            (ModelDb.Monster<Pool>().ToMutable(), "boss_right"),
         ];
 
     public override DominionModel GetDominion()

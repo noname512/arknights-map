@@ -52,6 +52,8 @@
     "ARKNIGHTS_MAP_ENCOUNTER_MINOS_SPEAR.loss": "{character}被持枪的士兵制服。",
     "ARKNIGHTS_MAP_ENCOUNTER_PALLAS_BOSS.title": "帕拉斯与护卫",
     "ARKNIGHTS_MAP_ENCOUNTER_PALLAS_BOSS.loss": "{character}未能通过祭司的考验。",
+    "ARKNIGHTS_MAP_ENCOUNTER_XANTHOS_BOSS.title": "赞索斯",
+    "ARKNIGHTS_MAP_ENCOUNTER_XANTHOS_BOSS.loss": "{character}无法回应赞索斯的质问。",
     "----------雪山----------": "-----------------",
     "ARKNIGHTS_MAP_ENCOUNTER_ICEFIELD_HUNTER_WEAK.title": "冰原猎人",
     "ARKNIGHTS_MAP_ENCOUNTER_ICEFIELD_HUNTER_WEAK.loss": "",
