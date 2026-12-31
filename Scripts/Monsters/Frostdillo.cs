@@ -26,7 +26,7 @@ public class Frostdillo : AbstractSnowyMountainMonster
 
     public override async Task AfterAddedToRoom()
     {
-        await PowerCmd.Apply<FilpOverPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+        await PowerCmd.Apply<FlipOverPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()

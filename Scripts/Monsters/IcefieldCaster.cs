@@ -30,7 +30,7 @@ public class IcefieldCaster : AbstractSnowyMountainMonster
     {
         foreach (var player in CombatState.PlayerCreatures)
         {
-            FrostStikePower po = (FrostStikePower)ModelDb.Power<FrostStikePower>().ToMutable();
+            FrostStrikePower po = (FrostStrikePower)ModelDb.Power<FrostStrikePower>().ToMutable();
             po.Target = player;
             await PowerCmd.Apply(new ThrowingPlayerChoiceContext(), po, Creature, 1, Creature, null);
         }
