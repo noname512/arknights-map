@@ -30,8 +30,11 @@ public class HerAllowance : ModRelicTemplate
 
     public override async Task AfterObtained()
     {
+        bool isMultiplayer = Owner.RunState.Players.Count > 1;
         IEnumerable<CardModel> cards = Owner.Character.CardPool.AllCards.Where(c =>
-            c.Rarity != CardRarity.Basic && c.Rarity != CardRarity.Event && c.Rarity != CardRarity.Ancient
+            c.Rarity != CardRarity.Basic && c.Rarity != CardRarity.Event && c.Rarity != CardRarity.Ancient 
+            && (isMultiplayer || c.MultiplayerConstraint != CardMultiplayerConstraint.MultiplayerOnly)
+            && (!isMultiplayer || c.MultiplayerConstraint != CardMultiplayerConstraint.SingleplayerOnly)
         );
         foreach (
             CardModel item in await CardSelectCmd.FromSimpleGridForRewards(
