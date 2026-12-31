@@ -73,21 +73,11 @@ class MerchantEntanchmentPatch
             for (int i = 0; i < 6; i++)
             {
                 MerchantEnchantmentEntry enchantmentEntry = new MerchantEnchantmentEntry(player);
-                enchantmentEntry.PurchaseCompleted += (status, entry) =>
-                {
-                    var method = typeof(MerchantInventory).GetMethod(
-                        "UpdateEntries",
-                        BindingFlags.Instance | BindingFlags.NonPublic,
-                        null,
-                        [typeof(PurchaseStatus), typeof(MerchantEntry)],
-                        null
-                    );
-                    method?.Invoke(inventory, [status, entry]);
-                };
                 entries.Add(enchantmentEntry);
             }
             ModExtensions.SetEnchantmentEntries(inventory, entries);
             ModExtensions.SetEntrisBindCount(inventory, 0);
+            inventory.Setup();
         }
     }
 
