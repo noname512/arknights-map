@@ -54,7 +54,7 @@ public class Snowcap : AbstractSnowyMountainMonster
         list.Add(sleep);
         list.Add(conditionalBranchState);
 
-        return new MonsterMoveStateMachine(list, conditionalBranchState);
+        return new MonsterMoveStateMachine(list, sleep);
     }
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
