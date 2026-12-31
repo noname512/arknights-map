@@ -18,8 +18,6 @@ public class TransportPower : ModPowerTemplate
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
-    
-    
 
     public override PowerAssetProfile AssetProfile =>
         new(IconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png", BigIconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png");
@@ -44,8 +42,6 @@ public class TransportPower : ModPowerTemplate
                     chosen.DynamicVars.Damage.UpgradeValueBy(Amount);
                 }
             }
-
-            
         }
     }
 
@@ -57,13 +53,15 @@ public class TransportPower : ModPowerTemplate
         }
         else
         {
-            Creature? OtherOne = participants.Where(c => c != Owner && c.Player != null).TakeRandom(1, Owner.Player.RunState.Rng.CombatTargets).FirstOrDefault();
+            Creature? OtherOne = participants
+                .Where(c => c != Owner && c.Player != null)
+                .TakeRandom(1, Owner.Player!.RunState.Rng.CombatTargets)
+                .FirstOrDefault();
             if (OtherOne != null)
             {
                 await PowerCmd.Apply<TransportPower>(choiceContext, OtherOne, Amount + 3, OtherOne, null);
                 await PowerCmd.Remove(this);
             }
         }
-        
     }
 }

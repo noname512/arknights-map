@@ -6,5 +6,5 @@
     "ARKNIGHTS_MAP_INTENT_ADD_BULLET.title": "添加子弹",
     "ARKNIGHTS_MAP_INTENT_ADD_BULLET.description": "这个敌人将添加[gold]弹药[/gold]。",
     "ARKNIGHTS_MAP_INTENT_MOVE.title": "移动",
-    "ARKNIGHTS_MAP_INTENT_MOVE.description": "这个敌人将向改变[gold]位置[/gold]。"
+    "ARKNIGHTS_MAP_INTENT_MOVE.description": "这个敌人将改变[gold]位置[/gold]。"
 }

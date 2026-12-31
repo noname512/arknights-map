@@ -1,26 +1,19 @@
-
 // 2. 火堆选项：OptionId 决定本地化键和默认图标文件名
 
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 
 public class WakeRestSiteOption(Player owner) : ModRestSiteOptionTemplate(owner)
 {
-    
-    
     public override string OptionId => "ARKNIGHTS_MAP_REST_SITE_UI_WAKE";
 
     // 3. 选中后执行的效果
     public override async Task<bool> OnSelect()
     {
         await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner.Creature, 3m, null);
-        RelicModel r = Owner.GetRelic<Wakemen>();
-        if (r != null && r is Wakemen wake)
+        if (Owner.GetRelic<Wakemen>() is Wakemen wake)
         {
             wake.AddPlate(5);
         }

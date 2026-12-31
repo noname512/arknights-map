@@ -30,7 +30,7 @@ public class BardSeamusWilliamsBoss : AbstractSnowyMountainEncounter
 
     public override int playerStartPosition => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 4, 3);
 
-    public override IReadOnlyList<string> Slots => ["6", "L", "R"];
+    public override IReadOnlyList<string> Slots => ["6", "7", "L", "R"];
 
     public override RoomType RoomType => RoomType.Boss;
 
@@ -41,7 +41,7 @@ public class BardSeamusWilliamsBoss : AbstractSnowyMountainEncounter
         [
             (ModelDb.Monster<SaintessStatue>().ToMutable(), "L"),
             (ModelDb.Monster<SaintessStatue>().ToMutable(), "R"),
-            (ModelDb.Monster<BardSeamusWilliams>().ToMutable(), "6"),
+            (ModelDb.Monster<BardSeamusWilliams>().ToMutable(), AscensionHelper.HasAscension(AscensionLevel.DeadlyEnemies) ? "6" : "7"),
         ];
 
     public override DominionModel GetDominion()

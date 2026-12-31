@@ -2,7 +2,6 @@ using ArknightsMap.Scripts.Powers;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -25,15 +24,15 @@ public class Palladulis : AbstractMinosMonster
     private int Damage1 => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 20, 20);
 
     private int Ritual => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 3, 2);
-    
+
     public int Intent = 0;
+
     // 怪物场景
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
 
     public override async Task AfterAddedToRoom()
     {
         await PowerCmd.Apply<RitualPower>(new ThrowingPlayerChoiceContext(), Creature, Ritual, Creature, null);
-        
     }
 
     private int heal => (int)(Creature.MaxHp * 0.05m);
@@ -55,8 +54,7 @@ public class Palladulis : AbstractMinosMonster
                 if (Creature.GetPowerAmount<FallPower>() >= 3)
                 {
                     await CreatureCmd.Kill(Creature);
-                }    
-                               
+                }
             },
             new SingleAttackIntent(Damage1)
         );
@@ -65,7 +63,14 @@ public class Palladulis : AbstractMinosMonster
         return new MonsterMoveStateMachine(list, run);
     }
 
-    public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource)
+    public override async Task AfterDamageGiven(
+        PlayerChoiceContext choiceContext,
+        Creature? dealer,
+        DamageResult result,
+        ValueProp props,
+        Creature target,
+        CardModel? cardSource
+    )
     {
         if ((dealer == Creature && result.UnblockedDamage > 0) || IsInPlay)
         {
@@ -73,22 +78,31 @@ public class Palladulis : AbstractMinosMonster
         }
     }
 
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
+    public override async Task AfterDeath(
+        PlayerChoiceContext choiceContext,
+        Creature creature,
+        CardModel? source,
+        bool wasRemovalPrevented,
+        float deathAnimLength
+    )
     {
-        Creature soilder1 = Creature.CombatState.CreateCreature(ModelDb.Monster<MinosSpearSoilder>().ToMutable(), MegaCrit.Sts2.Core.Combat.CombatSide.Enemy, "first");
-        Creature soilder2 = Creature.CombatState.CreateCreature(ModelDb.Monster<MinosSpearSoilder>().ToMutable(), MegaCrit.Sts2.Core.Combat.CombatSide.Enemy, "second");
-        
+        Creature soilder1 = Creature.CombatState!.CreateCreature(
+            ModelDb.Monster<MinosSpearSoilder>().ToMutable(),
+            MegaCrit.Sts2.Core.Combat.CombatSide.Enemy,
+            "first"
+        );
+        Creature soilder2 = Creature.CombatState.CreateCreature(
+            ModelDb.Monster<MinosSpearSoilder>().ToMutable(),
+            MegaCrit.Sts2.Core.Combat.CombatSide.Enemy,
+            "second"
+        );
+
         await CreatureCmd.Add(soilder1);
         await CreatureCmd.Add(soilder2);
 
         await CreatureCmd.Stun(soilder1);
         await CreatureCmd.Stun(soilder2);
-        
     }
-
-    
-
-    
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {

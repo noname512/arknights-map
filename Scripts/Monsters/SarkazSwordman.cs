@@ -1,14 +1,10 @@
-using ArknightsMap.Scripts.Powers;
-using ArknightsMap.Scripts.Utils;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -32,88 +28,79 @@ public class SarkazSwordman : AbstractMinosMonster
     private int weak => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 3, 2);
 
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath: $"res://ArknightsMap/scenes/monsters/{GetType().Name}.tscn");
-    
 
     private int _starterMoveIdx;
-    public override async Task AfterAddedToRoom()
-    {
-        
-    }
+
+    public override async Task AfterAddedToRoom() { }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         List<MonsterState> list = new List<MonsterState>();
         MoveState attack_1 = new MoveState(
             "ATTACK_1",
-           async targets =>
+            async targets =>
             {
                 await DamageCmd
                     .Attack(Attack_1)
                     .FromMonster(this)
                     .WithAttackerAnim("Attack", 0.5f)
                     .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}")
-                    .Execute(null); 
+                    .Execute(null);
 
-                await CreatureCmd.GainBlock(Creature, 10, ValueProp.Unpowered, null);       
+                await CreatureCmd.GainBlock(Creature, 10, ValueProp.Unpowered, null);
             },
             [new SingleAttackIntent(Attack_1), new DefendIntent()]
         );
 
         MoveState weak = new MoveState(
             "WEAK",
-           async targets =>
+            async targets =>
             {
-
                 foreach (Creature c in targets)
                 {
                     await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), c, 2, c, null);
-                }        
+                }
             },
             [new DebuffIntent()]
         );
 
         MoveState buff = new MoveState(
             "BUFF",
-           async targets =>
+            async targets =>
             {
-
-                foreach (Creature c in Creature.CombatState.GetTeammatesOf(Creature))
+                foreach (Creature c in Creature.CombatState!.GetTeammatesOf(Creature))
                 {
                     if (c.Monster is not Pool pool)
                     {
                         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), c, 2, c, null);
                     }
-                }        
+                }
             },
             [new BuffIntent()]
         );
 
         MoveState attack_2 = new MoveState(
             "ATTACK_2",
-           async targets =>
+            async targets =>
             {
                 await DamageCmd
                     .Attack(Attack_2)
                     .FromMonster(this)
                     .WithAttackerAnim("Attack", 0.5f)
                     .WithHitFx(sfx: $"event:/ArknightsMap/sfx/{GetType().Name}")
-                    .Execute(null); 
+                    .Execute(null);
             },
             [new SingleAttackIntent(Attack_2)]
         );
 
-
-
         MoveState heal = new MoveState(
             "HEAL",
-           async targets =>
+            async targets =>
             {
                 await CreatureCmd.Heal(Creature, heal_num, false);
             },
             [new HealIntent(), new BuffIntent()]
         );
-
-        
 
         attack_1.FollowUpState = weak;
         weak.FollowUpState = buff;
@@ -130,17 +117,14 @@ public class SarkazSwordman : AbstractMinosMonster
         return new MonsterMoveStateMachine(list, attack_1);
     }
 
-    
-
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)
     {
         AnimState idleState = new AnimState("Idle", isLooping: true);
         AnimState attackState = new AnimState("Attack");
         AnimState dieState = new AnimState("Die");
-        
-        
+
         attackState.AddNextState(idleState);
-    
+
         CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
         creatureAnimator.AddAnyState("Attack", attackState);
         creatureAnimator.AddAnyState("Idle", idleState);
@@ -148,6 +132,4 @@ public class SarkazSwordman : AbstractMinosMonster
 
         return creatureAnimator;
     }
-
-    
 }

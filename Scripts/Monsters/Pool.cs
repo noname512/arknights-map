@@ -1,11 +1,7 @@
-using ArknightsMap.Scripts.Cards;
 using ArknightsMap.Scripts.Powers;
-using MegaCrit.Sts2.Core.Animation;
-using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
@@ -22,23 +18,20 @@ namespace ArknightsMap.Scripts.Monsters;
 [RegisterMonster]
 public class Pool : ModMonsterTemplate
 {
-    
-
-
     public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
     public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 5, 5);
 
     public override async Task AfterAddedToRoom()
     {
-        
-        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Creature, 0.8m*Creature.MaxHp, ValueProp.Unpowered, Creature);
+        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Creature, 0.8m * Creature.MaxHp, ValueProp.Unpowered, Creature);
         await PowerCmd.Apply<PoolPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
         await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
     }
 
     public override bool ShouldDie(Creature creature)
     {
-        if (creature != Creature) return true;
+        if (creature != Creature)
+            return true;
         return false;
     }
 
@@ -71,10 +64,9 @@ public class Pool : ModMonsterTemplate
     {
         if (side == CombatSide.Enemy && Creature.CurrentHp == Creature.MaxHp)
         {
-            await CreatureCmd.Damage(choiceContext, Creature, Creature.MaxHp-1, ValueProp.Unblockable, Creature);
+            await CreatureCmd.Damage(choiceContext, Creature, Creature.MaxHp - 1, ValueProp.Unblockable, Creature);
             foreach (Creature c in participants)
             {
-                
                 if (c.Monster is not Pool)
                 {
                     await PowerCmd.Apply<InPlayEnemyPower>(choiceContext, c, 1, Creature, null);
@@ -96,7 +88,7 @@ public class Pool : ModMonsterTemplate
                     }
                 }
             }
-            foreach (Creature c in Creature.CombatState.GetOpponentsOf(Creature))
+            foreach (Creature c in Creature.CombatState!.GetOpponentsOf(Creature))
             {
                 if (c.Player is not null)
                 {
@@ -124,24 +116,21 @@ public class Pool : ModMonsterTemplate
         }
     }
 
-
     bool _hit;
-    public override decimal ModifyHpLostAfterOstyLate(Creature t, decimal a, ValueProp p,
-        Creature? d, CardModel? c, DamagePreviewTiming tm)
+
+    public override decimal ModifyHpLostAfterOstyLate(Creature t, decimal a, ValueProp p, Creature? d, CardModel? c, DamagePreviewTiming tm)
     {
-        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None || d == Creature) return a;
+        if (t != Creature || a <= 0m || tm != DamagePreviewTiming.None || d == Creature)
+            return a;
         _hit = true;
         return 0m;
     }
+
     public override async Task AfterModifyingHpLostAfterOsty()
     {
-        if (!_hit) return;
+        if (!_hit)
+            return;
         _hit = false;
         await CreatureCmd.Heal(Creature, Water, true);
     }
-
-    
-
-
-    
 }
