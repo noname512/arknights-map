@@ -19,18 +19,5 @@ public class PoolPower : ModPowerTemplate
     public override PowerAssetProfile AssetProfile =>
         new(IconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png", BigIconPath: $"res://ArknightsMap/images/powers/{GetType().Name}.png");
 
-    public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (Owner.CurrentHp == Owner.MaxHp && side == CombatSide.Enemy)
-        {
-            await CreatureCmd.Damage(choiceContext, Owner, 2, ValueProp.Unpowered | ValueProp.SkipHurtAnim, Owner);
-            foreach (Creature c in CombatState.GetOpponentsOf(Owner))
-            {
-                if (c.Player != null)
-                {
-                    await PowerCmd.Apply<EnergyNextTurnPower>(choiceContext, c, 1, Owner, null);
-                }
-            }
-        }
-    }
+    
 }

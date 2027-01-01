@@ -63,9 +63,13 @@ internal static class MuseumMerchantInventoryPatch
             return;
 
         List<MerchantRelicEntry> addedRelics = [];
-        foreach (MerchantPotionEntry _ in potionEntries)
+        foreach (MerchantPotionEntry potion in potionEntries)
         {
-            MerchantRelicEntry entry = new(RelicFactory.RollRarity(player.PlayerRng.Shops), player);
+            MerchantRelicEntry entry = new(RelicFactory.RollRarity(player.PlayerRng.Shops), player)
+            {
+                Id = potion.Id,
+            };
+            entry.PurchaseCompleted += __result.UpdateEntries;
             addedRelics.Add(entry);
         }
 
@@ -88,10 +92,12 @@ internal static class MuseumMerchantInventoryPatch
             if (!Replacements.TryGetValue(__instance, out ReplacementState? state))
                 return;
 
-            HashSet<MerchantEntry> replacedPotions = state.OriginalPotions.Cast<MerchantEntry>().ToHashSet();
-            __result.RemoveAll(entry => entry is null || replacedPotions.Contains(entry));
-            HashSet<MerchantEntry> includedEntries = __result.ToHashSet();
-            __result.AddRange(state.AddedRelics.Where(entry => !includedEntries.Contains(entry)));
+            for (int i = 0; i < state.OriginalPotions.Count; i++)
+            {
+                int index = __result.IndexOf(state.OriginalPotions[i]);
+                if (index >= 0)
+                    __result[index] = state.AddedRelics[i];
+            }
         }
     }
 
@@ -215,7 +221,6 @@ internal static class MuseumMerchantInventoryPatch
             foreach (NMerchantPotion potionSlot in state.OriginalPotionSlots)
                 potionSlot.QueueFree();
 
-            Replacements.Remove(inventory);
         }
     }
 
